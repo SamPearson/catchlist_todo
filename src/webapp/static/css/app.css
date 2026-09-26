@@ -1004,7 +1004,13 @@ input[type="radio"] {
 /* -------- Mobile navbar -------- */
 @media (max-width: 768px) {
     .navbar { position: relative; }
-    .navbar .navbar-inner { flex-wrap: wrap; gap: 0; }
+    .navbar .navbar-inner {
+        flex-wrap: wrap;
+        gap: 0;
+        height: auto;
+        min-height: 62px;
+        align-content: center;
+    }
     .navbar .nav-links {
         order: 10;
         flex: 1 1 100%;
