@@ -38,7 +38,6 @@ The webapp provides a server-side rendered web interface for the productivity ma
     │   ├── components/              # Reusable UI components
     │   │   ├── navbar.html
     │   │   ├── tasks/               # Task components
-    │   │   │   ├── task_card.html
     │   │   │   ├── task_create.html
     │   │   │   ├── task_list.html
     │   │   │   └── task_search.html
@@ -84,7 +83,6 @@ Components live in `templates/components/` organized by feature, with matching A
     templates/components/
     ├── navbar.html
     ├── tasks/
-    │   ├── task_card.html
     │   ├── task_create.html
     │   ├── task_list.html
     │   └── task_search.html
