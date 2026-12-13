@@ -1059,7 +1059,7 @@ input[type="radio"] {
         gap: 0;
         height: auto;
         min-height: 62px;
-        padding: 0 16px;
+        padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
         align-content: center;
     }
     /* Expanded menu leaves the document flow and takes the viewport as its own
@@ -1912,6 +1912,15 @@ textarea.block-input:focus {
     border-radius: var(--radius);
     margin-bottom: 8px;
     background: var(--surface);
+}
+
+/* A file input inherits text-input padding and border, which clips the native
+   "Choose file" control on a phone; the field is the wrapper, not the button. */
+.input[type="file"] {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
 }
 
 /* The only slider in the app (session RPE). A native thumb is ~16px, so give
@@ -2850,8 +2859,10 @@ textarea.block-input,
 
     /* --- modals: full-bleed, header + footer always reachable ---------- */
     .modal {
-        padding: max(8px, env(safe-area-inset-top, 0px)) 8px
-                 max(8px, env(safe-area-inset-bottom, 0px));
+        padding: max(8px, env(safe-area-inset-top, 0px))
+                 max(8px, env(safe-area-inset-right, 0px))
+                 max(8px, env(safe-area-inset-bottom, 0px))
+                 max(8px, env(safe-area-inset-left, 0px));
     }
 
     .modal-card {
