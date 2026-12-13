@@ -32,14 +32,19 @@
     --danger-soft: #e7d3d0;
     --grey: #7a6c56;
     --grey-soft: #e8e0d1;
+    --grey-light: #d9cbaa;
+    --text-muted: #7a6c56;
+    --success-muted: #4a6634;
     --hover: rgba(154, 123, 63, 0.12);
     --field: #fffdf8;
     --field-focus-ring: rgba(154, 123, 63, 0.18);
+    --focus-ring: #7d6128;
     --radius: 6px;
     --shadow-warm: 0 1px 2px rgba(58, 47, 37, 0.14), 0 10px 30px rgba(58, 47, 37, 0.10);
     --font: "EB Garamond", "Georgia", serif;
     --font-display: "Cormorant Garamond", "Georgia", serif;
     --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    --font-mono: var(--mono);
     color-scheme: light;
 }
 
@@ -65,9 +70,13 @@
     --danger-soft: rgba(155, 59, 47, 0.16);
     --grey: #a29882;
     --grey-soft: rgba(122, 108, 86, 0.16);
+    --grey-light: #4a4338;
+    --text-muted: #a29882;
+    --success-muted: #93b373;
     --hover: rgba(185, 150, 80, 0.12);
     --field: #26221d;
     --field-focus-ring: rgba(185, 150, 80, 0.22);
+    --focus-ring: #cdb06a;
     --shadow-warm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
 }
@@ -881,6 +890,29 @@ input[type="radio"] {
     flex: none;
 }
 
+.nav-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tap-to-dismiss scrim behind the expanded mobile menu. Rendered by navbar.html
+   only while navOpen is true; inert when the menu is closed. */
+.nav-backdrop {
+    display: none;
+}
+
+.navbar-burger:focus-visible {
+    outline: 2px solid var(--gold-strong);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+}
+
+/* Open state: the three bars collapse into an X so a tap is visibly acknowledged. */
+.navbar-burger.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar-burger.is-active span:nth-child(2) { opacity: 0; }
+.navbar-burger.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 /* Bulma-era (until phase 1) */
 .navbar .navbar-brand {
     display: flex;
@@ -965,6 +997,7 @@ input[type="radio"] {
     width: 20px;
     background: var(--gold-strong);
     border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.15s ease;
 }
 
 /* -------- Theme toggle -------- */
@@ -1003,14 +1036,17 @@ input[type="radio"] {
 
 /* -------- Mobile navbar -------- */
 @media (max-width: 768px) {
-    .navbar { position: relative; }
     .navbar .navbar-inner {
         flex-wrap: wrap;
         gap: 0;
         height: auto;
         min-height: 62px;
+        padding: 0 16px;
         align-content: center;
     }
+    /* Expanded menu leaves the document flow and takes the viewport as its own
+       scroll surface, so it can never be taller than the screen and the page
+       behind it stays put. */
     .navbar .nav-links {
         order: 10;
         flex: 1 1 100%;
@@ -1018,32 +1054,44 @@ input[type="radio"] {
         flex-direction: column;
         align-items: stretch;
         gap: 2px;
-        padding: 10px 0 18px;
+        padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
         border-top: 2px double var(--hairline);
     }
-    .navbar .nav-links.is-active { display: flex; }
-    .navbar .nav-links a { justify-content: flex-start; }
-    .navbar .nav-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
-    /* Bulma-era (kept for compatibility) */
-    .navbar .navbar-brand { width: 100%; padding-right: 12px; }
-    .navbar-burger { display: flex; }
-    .navbar .navbar-menu { display: none; padding: 0 24px 20px; }
-    .navbar .navbar-menu.is-active {
+    .navbar .nav-links.is-active {
         display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
+        position: fixed;
+        inset: 62px 0 0;
+        z-index: 39;
+        background: var(--surface);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    .navbar .nav-links a {
+        justify-content: flex-start;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    /* Auth controls get their own full-width row under the burger. */
+    .navbar .nav-actions {
+        order: 11;
+        flex: 1 1 100%;
+        justify-content: space-between;
+        padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+        margin-top: 2px;
         border-top: 2px double var(--hairline);
     }
-    .navbar .navbar-start,
-    .navbar .navbar-end {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
+    .navbar .nav-actions-group { gap: 8px; }
+    .navbar-burger { display: flex; }
+    .nav-backdrop.is-active {
+        display: block;
+        position: fixed;
+        inset: 62px 0 0;
+        z-index: 38;
+        background: rgba(35, 31, 27, 0.45);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    .navbar .navbar-item { justify-content: flex-start; }
-    .navbar .buttons { flex-direction: column; align-items: stretch; width: 100%; }
-    .navbar .buttons .button { width: 100%; }
 }
 
 /* --------------------------------------------------------------------------
