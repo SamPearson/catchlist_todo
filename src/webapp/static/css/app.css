@@ -45,6 +45,19 @@
     --font-display: "Cormorant Garamond", "Georgia", serif;
     --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
     --font-mono: var(--mono);
+    /* Overlay palette: things painted on top of the page rather than in it. */
+    --on-gold: #fdf6e3;
+    --gloss: rgba(255, 255, 255, 0.25);
+    --scrim: rgba(35, 31, 27, 0.55);
+    --dot-ring: rgba(0, 0, 0, 0.15);
+    /* Stacking order — add new overlays to this scale, not with magic numbers. */
+    --z-sticky: 30;
+    --z-nav-backdrop: 38;
+    --z-nav-panel: 39;
+    --z-navbar: 40;
+    --z-dropdown: 35;
+    --z-modal: 100;
+    --z-toast: 200;
     color-scheme: light;
 }
 
@@ -78,6 +91,11 @@
     --field-focus-ring: rgba(185, 150, 80, 0.22);
     --focus-ring: #cdb06a;
     --shadow-warm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.4);
+    /* cream-on-gold drops to ~1.9:1, so dark mode flips to ink-on-gold */
+    --on-gold: #1c1812;
+    --gloss: rgba(255, 255, 255, 0.10);
+    --scrim: rgba(10, 8, 6, 0.72);
+    --dot-ring: rgba(255, 255, 255, 0.18);
     color-scheme: dark;
 }
 
@@ -621,7 +639,7 @@ input[type="radio"] {
     right: 1px;
     top: 1px;
     height: 40%;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 1px 0 var(--gloss);
     border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
     pointer-events: none;
 }
@@ -634,7 +652,7 @@ input[type="radio"] {
 .btn-primary,
 .button.is-primary {
     background: linear-gradient(180deg, var(--gold), var(--gold-strong));
-    color: #fdf6e3;
+    color: var(--on-gold);
     border-color: var(--gold-strong);
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
 }
@@ -812,7 +830,7 @@ input[type="radio"] {
     border-bottom: 3px double var(--gold);
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: var(--z-navbar);
     box-shadow: var(--shadow-warm);
 }
 
@@ -852,7 +870,7 @@ input[type="radio"] {
     display: grid;
     place-items: center;
     font-size: 11px;
-    color: #fdf6e3;
+    color: var(--on-gold);
 }
 
 .nav-links {
@@ -1061,7 +1079,7 @@ input[type="radio"] {
         display: flex;
         position: fixed;
         inset: 62px 0 0;
-        z-index: 39;
+        z-index: var(--z-nav-panel);
         background: var(--surface);
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
@@ -1088,7 +1106,7 @@ input[type="radio"] {
         display: block;
         position: fixed;
         inset: 62px 0 0;
-        z-index: 38;
+        z-index: var(--z-nav-backdrop);
         background: rgba(35, 31, 27, 0.45);
         padding-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -1169,7 +1187,7 @@ input[type="radio"] {
     cursor: pointer;
 }
 
-.chip.add-chip:hover { background: var(--gold); color: #fdf6e3; }
+.chip.add-chip:hover { background: var(--gold); color: var(--on-gold); }
 
 /* Several .chip elements became real <button>s so they are reachable by
    keyboard and announced as buttons; keep them from inheriting the UA
@@ -1217,7 +1235,7 @@ button.tag {
     height: 10px;
     border-radius: 50%;
     flex-shrink: 0;
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--dot-ring);
 }
 
 .picker-add { margin-top: 8px; }
@@ -1228,6 +1246,8 @@ button.tag {
     padding: 4px;
     max-height: 200px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     border: 1px solid var(--grey-light);
     border-radius: 8px;
     background: var(--surface);
@@ -1471,8 +1491,6 @@ button.tag {
     transition: opacity 0.15s ease;
 }
 
-.session-list .session-card:hover::before { opacity: 0.6; }
-
 .session-row {
     position: relative;
     display: flex;
@@ -1517,6 +1535,7 @@ button.tag {
 
 .session-badge {
     flex: none;
+    z-index: 2;
 }
 
 .session-when {
@@ -1895,6 +1914,84 @@ textarea.block-input:focus {
     background: var(--surface);
 }
 
+/* The only slider in the app (session RPE). A native thumb is ~16px, so give
+   the whole track a 44px touch band. */
+input[type="range"] {
+    width: 100%;
+    min-height: 44px;
+    accent-color: var(--gold-strong);
+    touch-action: pan-y;
+}
+
+/* --------------------------------------------------------------------------
+   Toasts  (ui.toast — replaces window.alert)
+   -------------------------------------------------------------------------- */
+.toast-stack {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--gold);
+    border-left: 4px solid var(--gold-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-warm);
+    animation: toast-in 0.18s ease-out;
+}
+
+.toast-danger { border-left-color: var(--danger); }
+.toast-success { border-left-color: var(--success); }
+.toast-info { border-left-color: var(--info); }
+
+.toast-text {
+    flex: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.toast-close {
+    flex: none;
+    margin: -4px -6px -4px 0;
+    padding: 4px 8px;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.toast.is-leaving {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (min-width: 700px) {
+    .toast-stack {
+        left: auto;
+        width: 380px;
+    }
+}
+
 /* --------------------------------------------------------------------------
    Notifications  (Bulma .notification + variants)
    -------------------------------------------------------------------------- */
@@ -1909,6 +2006,8 @@ textarea.block-input:focus {
     font-weight: 600;
     border: 1px solid transparent;
     margin: 16px 0 0;
+    position: relative;
+    z-index: var(--z-sticky);
 }
 
 .notification.is-success {
@@ -1981,7 +2080,7 @@ textarea.block-input:focus {
 .modal {
     position: fixed;
     inset: 0;
-    z-index: 50;
+    z-index: var(--z-modal);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1993,7 +2092,7 @@ textarea.block-input:focus {
 .modal-background {
     position: absolute;
     inset: 0;
-    background: rgba(35, 31, 27, 0.55);
+    background: var(--scrim);
     backdrop-filter: blur(2px);
 }
 
@@ -2342,8 +2441,6 @@ textarea.block-input:focus {
     transition: opacity 0.15s ease;
 }
 
-.routine-list .routine-card:hover::before { opacity: 0.6; }
-
 .routine-row {
     position: relative;
     display: flex;
@@ -2388,6 +2485,7 @@ textarea.block-input:focus {
 
 .routine-badge {
     flex: none;
+    z-index: 2;
 }
 
 .routine-detail { padding: 0 21px 18px 21px; }
@@ -2489,8 +2587,6 @@ textarea.block-input:focus {
 
 .calendar-list .calendar-card:last-child { border-bottom: none; }
 
-.calendar-list .calendar-card:hover::before { opacity: 0.6; }
-
 .calendar-row {
     display: flex;
     align-items: center;
@@ -2533,6 +2629,7 @@ textarea.block-input:focus {
 
 .calendar-badge {
     flex: none;
+    z-index: 2;
 }
 
 .calendar-detail {
@@ -2806,12 +2903,12 @@ textarea.block-input,
 
     .picker-options {
         position: absolute;
-        z-index: 30;
+        z-index: var(--z-dropdown);
         top: 100%;
         left: 0;
         right: 0;
         margin-top: 4px;
-        max-height: 50vh;
+        max-height: 40dvh;
         box-shadow: var(--shadow-warm);
     }
 
@@ -2858,6 +2955,20 @@ textarea.block-input,
         display: none;
     }
 
+    .stats {
+        gap: 12px 16px;
+    }
+
+    /* The 3px accent bar is invisible on touch (it is hover-only), so stop
+       paying 21px of width for it on a phone. */
+    .task-detail,
+    .session-detail,
+    .routine-detail,
+    .calendar-detail {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
     textarea.block-input {
         min-height: 220px;
     }
@@ -2897,4 +3008,38 @@ textarea.block-input,
         width: 52px;
         height: 44px;
     }
+}
+
+/* Hover-only accents are unreachable on touch — and worse, the hover state
+   sticks after a tap, which reads as a "selected" card that does not exist.
+   Show the accent while the finger is down instead. */
+@media (hover: hover) and (pointer: fine) {
+    .session-list .session-card:hover::before,
+    .routine-list .routine-card:hover::before,
+    .calendar-list .calendar-card:hover::before {
+        opacity: 0.6;
+    }
+}
+
+@media (hover: none) {
+    .session-list .session-card:active::before,
+    .routine-list .routine-card:active::before,
+    .calendar-list .calendar-card:active::before {
+        opacity: 0.6;
+    }
+}
+
+/* Long rows: a double-tap should not zoom the page before the row responds. */
+.task-row,
+.session-row,
+.calendar-row,
+.routine-row,
+.search-input-wrap,
+.tabs {
+    touch-action: manipulation;
+}
+
+.confirm-message {
+    margin: 0;
+    overflow-wrap: anywhere;
 }
