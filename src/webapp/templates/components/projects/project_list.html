@@ -33,6 +33,8 @@
             <!-- Project Row (always visible) -->
                     <div class="task-row"
                          @click="toggleExpand()"
+                         role="button" tabindex="0" :aria-expanded="expanded"
+                         @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()"
                          style="cursor: pointer;">
                         <span class="task-status-icon" :class="project.completed ? 'has-text-success' : getStatusColor()">
                             <i class="fas" :class="project.completed ? 'fa-check-circle' : 'fa-circle'"></i>

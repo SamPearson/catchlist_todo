@@ -9,6 +9,8 @@
         <!-- Collapsed Row (always visible) -->
         <div class="session-row"
              @click="toggleExpand()"
+             role="button" tabindex="0" :aria-expanded="expanded"
+             @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()"
              :data-testid="`session-item-${session.id}-minimized`"
              :style="session.calendar_color ? `background-color: ${session.calendar_color}20;` : ''">
             <span class="session-color"

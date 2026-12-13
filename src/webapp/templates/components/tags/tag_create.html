@@ -1,7 +1,9 @@
 {# Tag Create Component #}
 {% macro tag_create() %}
 <section class="box" x-data='tagCreate()' data-testid="tag-create-form">
-    <div class="box-header" @click="toggleExpand()">
+    <div class="box-header" @click="toggleExpand()"
+         role="button" tabindex="0" :aria-expanded="expanded"
+         @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()">
         <h2 class="box-title">
             <span class="icon"><i class="fas fa-tags"></i></span>
             Create New Tag

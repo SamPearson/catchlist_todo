@@ -2,7 +2,9 @@
 
 {% macro project_create() %}
 <section class="box" x-data='projectCreate()' data-testid="project-create-form">
-    <div class="box-header" @click="toggleExpand()" style="cursor: pointer;">
+    <div class="box-header" @click="toggleExpand()" style="cursor: pointer;"
+         role="button" tabindex="0" :aria-expanded="expanded"
+         @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()">
         <h2 class="box-title">
             <span class="icon">
                 <i class="fas fa-plus"></i>

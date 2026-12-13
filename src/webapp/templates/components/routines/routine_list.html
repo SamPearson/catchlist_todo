@@ -25,6 +25,8 @@
                             <div>
                                 <div class="routine-row"
                                      @click="toggleExpand()"
+                                     role="button" tabindex="0" :aria-expanded="expanded"
+                                     @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()"
                                      :data-testid="`routine-item-${routine.id}-minimized`"
                                      style="cursor: pointer;">
                                     <span class="routine-color" x-show="calendarColor()"

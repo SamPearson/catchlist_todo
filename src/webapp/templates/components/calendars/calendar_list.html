@@ -18,7 +18,10 @@
         <article class="calendar-card" x-data="calendarCard(calendar)" :data-testid="`calendar-card-${calendar.id}`" :class="{ 'card-inactive': !calendar.active }">
           <template x-if="mode === 'view'">
             <div>
-              <div class="calendar-row" @click="toggleExpand()" :data-testid="`calendar-item-${calendar.id}-minimized`">
+              <div class="calendar-row" @click="toggleExpand()"
+                   role="button" tabindex="0" :aria-expanded="expanded"
+                   @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()"
+                   :data-testid="`calendar-item-${calendar.id}-minimized`">
                 <span class="calendar-color" x-show="calendar.color" :style="`background-color: ${calendar.color}; color: ${calendar.color};`"></span>
                 <div class="calendar-title">
                   <h3 x-text="calendar.name"></h3>
