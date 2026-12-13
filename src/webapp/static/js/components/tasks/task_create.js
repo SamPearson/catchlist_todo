@@ -41,7 +41,7 @@ function taskCreate() {
 
             try {
                 const newTask = await api.post('/api/tasks', this.formData);
-                console.log('New task created:', newTask);
+                window.debugLog('New task created:', newTask);
 
                 this.createdTask = newTask;
 

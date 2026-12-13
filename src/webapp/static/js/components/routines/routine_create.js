@@ -49,7 +49,7 @@ function routineCreate() {
           payload.calendar_id = this.formData.calendar_id;
         }
         const newRoutine = await api.post('/api/routines', payload);
-        console.log('New routine created:', newRoutine);
+        window.debugLog('New routine created:', newRoutine);
         this.$dispatch('routine-created', { routine: newRoutine });
         this.formData = {
           title: '',

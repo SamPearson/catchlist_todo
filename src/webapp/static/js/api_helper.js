@@ -2,6 +2,17 @@
  * Client-side API helper for Alpine.js components
  * Automatically handles auth tokens and common error cases
  */
+/**
+ * Development logging. These used to be bare console.log() calls — 22 of them
+ * in report rendering alone — which is real main-thread work on a phone.
+ * Enable with ?debug=1 or window.CATCHLIST_DEBUG = true.
+ */
+window.CATCHLIST_DEBUG = window.CATCHLIST_DEBUG
+    || /(?:^|[?&])debug=1(?:&|$)/.test(window.location.search);
+window.debugLog = (...args) => {
+    if (window.CATCHLIST_DEBUG) console.log(...args);
+};
+
 const api = {
     /**
      * Get the base API URL from the global config

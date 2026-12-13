@@ -46,7 +46,7 @@ function principleCreate() {
                     color: this.formData.color.replace(/^#/, '')
                 };
                 const newPrinciple = await api.post('/api/principles', payload);
-                console.log('New principle created:', newPrinciple);
+                window.debugLog('New principle created:', newPrinciple);
 
                 this.$dispatch('principle-created', { principle: newPrinciple });
 

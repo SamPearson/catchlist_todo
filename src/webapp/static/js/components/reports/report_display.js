@@ -10,7 +10,7 @@ function reportPageOrchestrator() {
         error: null,
 
     async loadReport(timeframe) {
-        console.log('[Orchestrator] loadReport called with timeframe:', timeframe);
+        window.debugLog('[Orchestrator] loadReport called with timeframe:', timeframe);
         this.loading = true;
         this.error = null;
 
@@ -31,17 +31,17 @@ function reportPageOrchestrator() {
                 endpoint = `/api/reports/${timeframe.type}/${timeframe.year}-01-01?full=true`;
             }
 
-            console.log('[Orchestrator] Fetching from endpoint:', endpoint);
+            window.debugLog('[Orchestrator] Fetching from endpoint:', endpoint);
             const report = await api.get(endpoint);
-            console.log('[Orchestrator] Received report:', report);
+            window.debugLog('[Orchestrator] Received report:', report);
             if (report) {
                 this.report = report;
-                console.log('[Orchestrator] Report updated, dispatching load-report event');
+                window.debugLog('[Orchestrator] Report updated, dispatching load-report event');
                 window.dispatchEvent(new CustomEvent('load-report', { detail: report }));
-                console.log('[Orchestrator] Event dispatched');
+                window.debugLog('[Orchestrator] Event dispatched');
             } else {
                 this.error = 'Report not found';
-                console.log('[Orchestrator] Report not found');
+                window.debugLog('[Orchestrator] Report not found');
             }
         } catch (err) {
             this.error = err.message || 'Failed to load report';
@@ -52,23 +52,23 @@ function reportPageOrchestrator() {
     },
 
         async saveReport(updates) {
-            console.log('[Orchestrator] saveReport called with updates:', updates);
+            window.debugLog('[Orchestrator] saveReport called with updates:', updates);
             this.error = null;
 
             try {
                 const endpoint = `/api/reports/${this.report.id}?full=true`;
-                console.log('[Orchestrator] Saving to endpoint:', endpoint);
+                window.debugLog('[Orchestrator] Saving to endpoint:', endpoint);
                 const updated = await api.put(endpoint, updates);
-                console.log('[Orchestrator] Received updated report:', updated);
+                window.debugLog('[Orchestrator] Received updated report:', updated);
                 if (updated) {
                     this.report = updated;
-                    console.log('[Orchestrator] Report updated, dispatching load-report event');
+                    window.debugLog('[Orchestrator] Report updated, dispatching load-report event');
                     // Dispatch to window so display component can hear it
                     window.dispatchEvent(new CustomEvent('load-report', { detail: updated }));
-                    console.log('[Orchestrator] Event dispatched');
+                    window.debugLog('[Orchestrator] Event dispatched');
                 } else {
                     this.error = 'Failed to save report';
-                    console.log('[Orchestrator] Save returned falsy value');
+                    window.debugLog('[Orchestrator] Save returned falsy value');
                 }
             } catch (err) {
                 this.error = err.message || 'Failed to save report';
@@ -93,18 +93,18 @@ function reportDisplay() {
         draft: {},
 
         init() {
-            console.log('[Display] Component initialized, report:', this.report);
+            window.debugLog('[Display] Component initialized, report:', this.report);
             window.addEventListener('load-report', (event) => {
-                console.log('[Display] load-report event received:', event.detail);
+                window.debugLog('[Display] load-report event received:', event.detail);
                 this.syncReport(event.detail);
             });
         },
 
         // Sync report data when orchestrator notifies
         syncReport(newReport) {
-            console.log('[Display] syncReport called with:', newReport);
+            window.debugLog('[Display] syncReport called with:', newReport);
             this.report = { ...newReport };
-            console.log('[Display] report updated to:', this.report);
+            window.debugLog('[Display] report updated to:', this.report);
             window.dispatchEvent(new CustomEvent('sessions-updated', {
                 detail: { sessions: this.sessionCommitments }
             }));
@@ -126,7 +126,7 @@ function reportDisplay() {
                 .filter(c => c.target_type === 'session')
                 .map(c => c.target)  // Returns the target if it exists, undefined otherwise
                 .filter(s => s !== undefined);  // Filter out undefined (thin commitments)
-            console.log('[Display] sessionCommitments:', sessions);
+            window.debugLog('[Display] sessionCommitments:', sessions);
             return sessions;
         },
 
@@ -136,7 +136,7 @@ function reportDisplay() {
                 .filter(c => c.target_type === 'task')
                 .map(c => c.target)  // Returns the target if it exists, undefined otherwise
                 .filter(t => t !== undefined);  // Filter out undefined (thin commitments)
-            console.log('[Display] taskCommitments:', tasks);
+            window.debugLog('[Display] taskCommitments:', tasks);
             return tasks;
         },
 
@@ -154,7 +154,7 @@ function reportDisplay() {
         },
 
         enterEdit() {
-            console.log('[Display] enterEdit called');
+            window.debugLog('[Display] enterEdit called');
             this.draft = {
                 plan:       this.report.plan       || '',
                 reason:     this.report.reason     || '',
@@ -165,13 +165,13 @@ function reportDisplay() {
         },
 
         cancelEdit() {
-            console.log('[Display] cancelEdit called');
+            window.debugLog('[Display] cancelEdit called');
             this.draft = {};
             this.editing = false;
         },
 
         saveEdit() {
-            console.log('[Display] saveEdit called with draft:', this.draft);
+            window.debugLog('[Display] saveEdit called with draft:', this.draft);
             const updates = {
                 plan:       this.draft.plan,
                 reason:     this.draft.reason,
