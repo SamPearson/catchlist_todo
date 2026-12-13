@@ -43,7 +43,8 @@
             No tags attached
         </p>
 
-        <div class="picker-add" :data-testid="`${testid}-tag-add`">
+        <div class="picker-add" :data-testid="`${testid}-tag-add`"
+             @click.outside="cancelTagSearch()">
             <div class="chip-add-form" x-cloak x-show="!tagSearching">
                 <button type="button" class="chip add-chip" @click="startTagSearch()">
                     <i class="fas fa-plus"></i> Add tag
@@ -95,7 +96,8 @@
             No principles attached
         </p>
 
-        <div class="picker-add" :data-testid="`${testid}-principle-add`">
+        <div class="picker-add" :data-testid="`${testid}-principle-add`"
+             @click.outside="cancelPrincipleSearch()">
             <div class="chip-add-form" x-cloak x-show="!principleSearching">
                 <button type="button" class="chip add-chip" @click="startPrincipleSearch()">
                     <i class="fas fa-plus"></i> Add principle
