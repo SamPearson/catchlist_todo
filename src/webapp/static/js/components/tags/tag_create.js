@@ -42,7 +42,7 @@ function tagCreate() {
                     color: this.formData.color.replace(/^#/, '')
                 };
                 const newTag = await api.post('/api/tags', payload);
-                console.log('New tag created:', newTag);
+                window.debugLog('New tag created:', newTag);
 
                 this.$dispatch('tag-created', { tag: newTag });
 

@@ -25,7 +25,7 @@
 
     {# ============ Tags ============ #}
     <div class="field">
-        <label class="label"><i class="fas fa-tags"></i> Tags</label>
+        <div class="label"><i class="fas fa-tags"></i> Tags</div>
 
         <div class="chip-row" x-show="attachedTags.length" data-testid="picker-tags-chip-row">
             <template x-for="tag in attachedTags" :key="tag.id">
@@ -38,37 +38,38 @@
             </template>
         </div>
 
-        <p class="help has-text-grey" x-show="!attachedTags.length && !tagSearching"
+        <p class="help has-text-grey" x-cloak x-show="!attachedTags.length && !tagSearching"
            data-testid="picker-tags-empty">
             No tags attached
         </p>
 
-        <div class="picker-add" :data-testid="`${testid}-tag-add`">
-            <div class="chip-add-form" x-show="!tagSearching">
-                <span class="chip add-chip" @click="startTagSearch()">
+        <div class="picker-add" :data-testid="`${testid}-tag-add`"
+             @click.outside="cancelTagSearch()">
+            <div class="chip-add-form" x-cloak x-show="!tagSearching">
+                <button type="button" class="chip add-chip" @click="startTagSearch()">
                     <i class="fas fa-plus"></i> Add tag
-                </span>
+                </button>
             </div>
-            <div class="chip-add-form" x-show="tagSearching">
+            <div class="chip-add-form" x-cloak x-show="tagSearching">
                 <input class="input" type="text" x-model="tagQuery" x-ref="tagInput"
                        @keydown.enter.prevent="attachMatchedTag()"
                        @keydown.escape.prevent="cancelTagSearch()"
                        @focusout="onTagFocusOut()"
                        placeholder="Search tags..."
                        :data-testid="`${testid}-tag-input`">
-                <span class="chip add-chip" @click="attachMatchedTag()">Add</span>
+                <button type="button" class="chip add-chip" @click="attachMatchedTag()">Add</button>
             </div>
-            <ul class="picker-options" x-show="tagSearching && tagQuery && tagResults.length"
+            <ul class="picker-options" role="listbox" x-cloak x-show="tagSearching && tagQuery && tagResults.length"
                 :data-testid="`${testid}-tag-options`">
                 <template x-for="tag in tagResults" :key="tag.id">
-                    <li @mousedown.prevent="attachTag(tag)"
+                    <li role="option" @pointerdown.prevent="attachTag(tag)"
                         :data-testid="`${testid}-tag-option-${tag.id}`">
                         <span class="chip-dot" :style="`background-color: ${cssColor(tag.color)}`"></span>
                         <span x-text="tag.name"></span>
                     </li>
                 </template>
             </ul>
-            <p class="help has-text-grey" x-show="tagSearching && tagQuery && !tagResults.length"
+            <p class="help has-text-grey" x-cloak x-show="tagSearching && tagQuery && !tagResults.length"
                data-testid="picker-tags-no-match">
                 No matching tags
             </p>
@@ -77,7 +78,7 @@
 
     {# ============ Principles ============ #}
     <div class="field">
-        <label class="label"><i class="fas fa-compass"></i> Principles</label>
+        <div class="label"><i class="fas fa-compass"></i> Principles</div>
 
         <div class="chip-row" x-show="attachedPrinciples.length" data-testid="picker-principles-chip-row">
             <template x-for="principle in attachedPrinciples" :key="principle.id">
@@ -90,37 +91,38 @@
             </template>
         </div>
 
-        <p class="help has-text-grey" x-show="!attachedPrinciples.length && !principleSearching"
+        <p class="help has-text-grey" x-cloak x-show="!attachedPrinciples.length && !principleSearching"
            data-testid="picker-principles-empty">
             No principles attached
         </p>
 
-        <div class="picker-add" :data-testid="`${testid}-principle-add`">
-            <div class="chip-add-form" x-show="!principleSearching">
-                <span class="chip add-chip" @click="startPrincipleSearch()">
+        <div class="picker-add" :data-testid="`${testid}-principle-add`"
+             @click.outside="cancelPrincipleSearch()">
+            <div class="chip-add-form" x-cloak x-show="!principleSearching">
+                <button type="button" class="chip add-chip" @click="startPrincipleSearch()">
                     <i class="fas fa-plus"></i> Add principle
-                </span>
+                </button>
             </div>
-            <div class="chip-add-form" x-show="principleSearching">
+            <div class="chip-add-form" x-cloak x-show="principleSearching">
                 <input class="input" type="text" x-model="principleQuery" x-ref="principleInput"
                        @keydown.enter.prevent="attachMatchedPrinciple()"
                        @keydown.escape.prevent="cancelPrincipleSearch()"
                        @focusout="onPrincipleFocusOut()"
                        placeholder="Search principles..."
                        :data-testid="`${testid}-principle-input`">
-                <span class="chip add-chip" @click="attachMatchedPrinciple()">Add</span>
+                <button type="button" class="chip add-chip" @click="attachMatchedPrinciple()">Add</button>
             </div>
-            <ul class="picker-options" x-show="principleSearching && principleQuery && principleResults.length"
+            <ul class="picker-options" role="listbox" x-cloak x-show="principleSearching && principleQuery && principleResults.length"
                 :data-testid="`${testid}-principle-options`">
                 <template x-for="principle in principleResults" :key="principle.id">
-                    <li @mousedown.prevent="attachPrinciple(principle)"
+                    <li role="option" @pointerdown.prevent="attachPrinciple(principle)"
                         :data-testid="`${testid}-principle-option-${principle.id}`">
                         <span class="chip-dot" :style="`background-color: ${cssColor(principle.color)}`"></span>
                         <span x-text="principle.title"></span>
                     </li>
                 </template>
             </ul>
-            <p class="help has-text-grey" x-show="principleSearching && principleQuery && !principleResults.length"
+            <p class="help has-text-grey" x-cloak x-show="principleSearching && principleQuery && !principleResults.length"
                data-testid="picker-principles-no-match">
                 No matching principles
             </p>

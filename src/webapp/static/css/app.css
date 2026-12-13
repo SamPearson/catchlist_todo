@@ -32,14 +32,32 @@
     --danger-soft: #e7d3d0;
     --grey: #7a6c56;
     --grey-soft: #e8e0d1;
+    --grey-light: #d9cbaa;
+    --text-muted: #7a6c56;
+    --success-muted: #4a6634;
     --hover: rgba(154, 123, 63, 0.12);
     --field: #fffdf8;
     --field-focus-ring: rgba(154, 123, 63, 0.18);
+    --focus-ring: #7d6128;
     --radius: 6px;
     --shadow-warm: 0 1px 2px rgba(58, 47, 37, 0.14), 0 10px 30px rgba(58, 47, 37, 0.10);
     --font: "EB Garamond", "Georgia", serif;
     --font-display: "Cormorant Garamond", "Georgia", serif;
     --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    --font-mono: var(--mono);
+    /* Overlay palette: things painted on top of the page rather than in it. */
+    --on-gold: #fdf6e3;
+    --gloss: rgba(255, 255, 255, 0.25);
+    --scrim: rgba(35, 31, 27, 0.55);
+    --dot-ring: rgba(0, 0, 0, 0.15);
+    /* Stacking order — add new overlays to this scale, not with magic numbers. */
+    --z-sticky: 30;
+    --z-nav-backdrop: 38;
+    --z-nav-panel: 39;
+    --z-navbar: 40;
+    --z-dropdown: 35;
+    --z-modal: 100;
+    --z-toast: 200;
     color-scheme: light;
 }
 
@@ -65,10 +83,19 @@
     --danger-soft: rgba(155, 59, 47, 0.16);
     --grey: #a29882;
     --grey-soft: rgba(122, 108, 86, 0.16);
+    --grey-light: #4a4338;
+    --text-muted: #a29882;
+    --success-muted: #93b373;
     --hover: rgba(185, 150, 80, 0.12);
     --field: #26221d;
     --field-focus-ring: rgba(185, 150, 80, 0.22);
+    --focus-ring: #cdb06a;
     --shadow-warm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.4);
+    /* cream-on-gold drops to ~1.9:1, so dark mode flips to ink-on-gold */
+    --on-gold: #1c1812;
+    --gloss: rgba(255, 255, 255, 0.10);
+    --scrim: rgba(10, 8, 6, 0.72);
+    --dot-ring: rgba(255, 255, 255, 0.18);
     color-scheme: dark;
 }
 
@@ -190,7 +217,6 @@ hr {
     border: 1px solid var(--gold);
     border-radius: var(--radius);
     box-shadow: var(--shadow-warm);
-    overflow: hidden;
 }
 
 .box + .box { margin-top: 18px; }
@@ -219,6 +245,7 @@ hr {
     cursor: pointer;
     border-bottom: 2px double var(--gold);
     background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border-radius: var(--radius) var(--radius) 0 0;
     user-select: none;
 }
 
@@ -612,7 +639,7 @@ input[type="radio"] {
     right: 1px;
     top: 1px;
     height: 40%;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 1px 0 var(--gloss);
     border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
     pointer-events: none;
 }
@@ -625,7 +652,7 @@ input[type="radio"] {
 .btn-primary,
 .button.is-primary {
     background: linear-gradient(180deg, var(--gold), var(--gold-strong));
-    color: #fdf6e3;
+    color: var(--on-gold);
     border-color: var(--gold-strong);
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
 }
@@ -803,7 +830,7 @@ input[type="radio"] {
     border-bottom: 3px double var(--gold);
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: var(--z-navbar);
     box-shadow: var(--shadow-warm);
 }
 
@@ -843,7 +870,7 @@ input[type="radio"] {
     display: grid;
     place-items: center;
     font-size: 11px;
-    color: #fdf6e3;
+    color: var(--on-gold);
 }
 
 .nav-links {
@@ -880,6 +907,29 @@ input[type="radio"] {
     gap: 8px;
     flex: none;
 }
+
+.nav-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tap-to-dismiss scrim behind the expanded mobile menu. Rendered by navbar.html
+   only while navOpen is true; inert when the menu is closed. */
+.nav-backdrop {
+    display: none;
+}
+
+.navbar-burger:focus-visible {
+    outline: 2px solid var(--gold-strong);
+    outline-offset: -2px;
+    border-radius: var(--radius);
+}
+
+/* Open state: the three bars collapse into an X so a tap is visibly acknowledged. */
+.navbar-burger.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar-burger.is-active span:nth-child(2) { opacity: 0; }
+.navbar-burger.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* Bulma-era (until phase 1) */
 .navbar .navbar-brand {
@@ -965,6 +1015,7 @@ input[type="radio"] {
     width: 20px;
     background: var(--gold-strong);
     border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.15s ease;
 }
 
 /* -------- Theme toggle -------- */
@@ -1003,8 +1054,17 @@ input[type="radio"] {
 
 /* -------- Mobile navbar -------- */
 @media (max-width: 768px) {
-    .navbar { position: relative; }
-    .navbar .navbar-inner { flex-wrap: wrap; gap: 0; }
+    .navbar .navbar-inner {
+        flex-wrap: wrap;
+        gap: 0;
+        height: auto;
+        min-height: 62px;
+        padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+        align-content: center;
+    }
+    /* Expanded menu leaves the document flow and takes the viewport as its own
+       scroll surface, so it can never be taller than the screen and the page
+       behind it stays put. */
     .navbar .nav-links {
         order: 10;
         flex: 1 1 100%;
@@ -1012,32 +1072,44 @@ input[type="radio"] {
         flex-direction: column;
         align-items: stretch;
         gap: 2px;
-        padding: 10px 0 18px;
+        padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
         border-top: 2px double var(--hairline);
     }
-    .navbar .nav-links.is-active { display: flex; }
-    .navbar .nav-links a { justify-content: flex-start; }
-    .navbar .nav-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
-    /* Bulma-era (kept for compatibility) */
-    .navbar .navbar-brand { width: 100%; padding-right: 12px; }
-    .navbar-burger { display: flex; }
-    .navbar .navbar-menu { display: none; padding: 0 24px 20px; }
-    .navbar .navbar-menu.is-active {
+    .navbar .nav-links.is-active {
         display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
+        position: fixed;
+        inset: 62px 0 0;
+        z-index: var(--z-nav-panel);
+        background: var(--surface);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    .navbar .nav-links a {
+        justify-content: flex-start;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    /* Auth controls get their own full-width row under the burger. */
+    .navbar .nav-actions {
+        order: 11;
+        flex: 1 1 100%;
+        justify-content: space-between;
+        padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+        margin-top: 2px;
         border-top: 2px double var(--hairline);
     }
-    .navbar .navbar-start,
-    .navbar .navbar-end {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
+    .navbar .nav-actions-group { gap: 8px; }
+    .navbar-burger { display: flex; }
+    .nav-backdrop.is-active {
+        display: block;
+        position: fixed;
+        inset: 62px 0 0;
+        z-index: var(--z-nav-backdrop);
+        background: rgba(35, 31, 27, 0.45);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    .navbar .navbar-item { justify-content: flex-start; }
-    .navbar .buttons { flex-direction: column; align-items: stretch; width: 100%; }
-    .navbar .buttons .button { width: 100%; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1115,7 +1187,23 @@ input[type="radio"] {
     cursor: pointer;
 }
 
-.chip.add-chip:hover { background: var(--gold); color: #fdf6e3; }
+.chip.add-chip:hover { background: var(--gold); color: var(--on-gold); }
+
+/* Several .chip elements became real <button>s so they are reachable by
+   keyboard and announced as buttons; keep them from inheriting the UA
+   button font. */
+.chip button,
+.add-chip {
+    font: inherit;
+    color: inherit;
+}
+
+/* Same for the "Clear" filter tag in the project search strip, which was a
+   <span> with an inline cursor:pointer. */
+button.tag {
+    font-family: var(--font);
+    cursor: pointer;
+}
 
 .chip-add-form {
     display: flex;
@@ -1147,7 +1235,7 @@ input[type="radio"] {
     height: 10px;
     border-radius: 50%;
     flex-shrink: 0;
-    border: 1px solid rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--dot-ring);
 }
 
 .picker-add { margin-top: 8px; }
@@ -1158,6 +1246,8 @@ input[type="radio"] {
     padding: 4px;
     max-height: 200px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     border: 1px solid var(--grey-light);
     border-radius: 8px;
     background: var(--surface);
@@ -1179,6 +1269,10 @@ input[type="radio"] {
    Task cards
    -------------------------------------------------------------------------- */
 .task-list { border-top: 1px solid var(--gold); }
+
+/* Project cards reuse the .task-card class, so the list wrapper needs the
+   same top rule as .task-list / .session-list / .routine-list / .calendar-list */
+.project-list { border-top: 1px solid var(--gold); }
 
 .task-card {
     position: relative;
@@ -1397,8 +1491,6 @@ input[type="radio"] {
     transition: opacity 0.15s ease;
 }
 
-.session-list .session-card:hover::before { opacity: 0.6; }
-
 .session-row {
     position: relative;
     display: flex;
@@ -1442,10 +1534,8 @@ input[type="radio"] {
 }
 
 .session-badge {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    flex: none;
+    z-index: 2;
 }
 
 .session-when {
@@ -1598,6 +1688,9 @@ input[type="radio"] {
 }
 
 .picker-row .field { margin-bottom: 0; }
+
+/* Was an inline style, which no media query can override. */
+.picker-period { width: 12rem; }
 
 .input-year { width: 7rem; }
 
@@ -1821,6 +1914,93 @@ textarea.block-input:focus {
     background: var(--surface);
 }
 
+/* A file input inherits text-input padding and border, which clips the native
+   "Choose file" control on a phone; the field is the wrapper, not the button. */
+.input[type="file"] {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+}
+
+/* The only slider in the app (session RPE). A native thumb is ~16px, so give
+   the whole track a 44px touch band. */
+input[type="range"] {
+    width: 100%;
+    min-height: 44px;
+    accent-color: var(--gold-strong);
+    touch-action: pan-y;
+}
+
+/* --------------------------------------------------------------------------
+   Toasts  (ui.toast — replaces window.alert)
+   -------------------------------------------------------------------------- */
+.toast-stack {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--gold);
+    border-left: 4px solid var(--gold-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-warm);
+    animation: toast-in 0.18s ease-out;
+}
+
+.toast-danger { border-left-color: var(--danger); }
+.toast-success { border-left-color: var(--success); }
+.toast-info { border-left-color: var(--info); }
+
+.toast-text {
+    flex: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.toast-close {
+    flex: none;
+    margin: -4px -6px -4px 0;
+    padding: 4px 8px;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.toast.is-leaving {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (min-width: 700px) {
+    .toast-stack {
+        left: auto;
+        width: 380px;
+    }
+}
+
 /* --------------------------------------------------------------------------
    Notifications  (Bulma .notification + variants)
    -------------------------------------------------------------------------- */
@@ -1835,6 +2015,8 @@ textarea.block-input:focus {
     font-weight: 600;
     border: 1px solid transparent;
     margin: 16px 0 0;
+    position: relative;
+    z-index: var(--z-sticky);
 }
 
 .notification.is-success {
@@ -1907,10 +2089,11 @@ textarea.block-input:focus {
 .modal {
     position: fixed;
     inset: 0;
-    z-index: 50;
+    z-index: var(--z-modal);
     display: none;
     align-items: center;
     justify-content: center;
+    overscroll-behavior: contain;
 }
 
 .modal.is-active { display: flex; }
@@ -1918,17 +2101,22 @@ textarea.block-input:focus {
 .modal-background {
     position: absolute;
     inset: 0;
-    background: rgba(35, 31, 27, 0.55);
+    background: var(--scrim);
     backdrop-filter: blur(2px);
 }
 
 .modal-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
     margin: 0 20px;
     max-width: 480px;
     width: 100%;
-    max-height: calc(100vh - 80px);
-    overflow-y: auto;
+    /* vh first for browsers without dvh, then dvh so mobile browser chrome
+       collapsing never pushes the header/footer off-screen */
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--gold);
     border-radius: 8px;
@@ -1936,7 +2124,12 @@ textarea.block-input:focus {
     z-index: 1;
 }
 
+.modal-card:focus { outline: none; }
+
+.modal-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
 .modal-card-head {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1951,16 +2144,26 @@ textarea.block-input:focus {
     font-size: 20px;
     font-weight: 600;
     color: var(--text);
+    min-width: 0;
+    overflow-wrap: break-word;
     margin: 0;
 }
 
-.modal-card-body { padding: 20px; }
+.modal-card-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 20px;
+}
 
 .modal-card-foot {
+    flex: 0 0 auto;
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
-    padding: 16px 20px;
+    padding: 16px 20px calc(16px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--hairline);
     background: var(--surface-2);
 }
@@ -2247,8 +2450,6 @@ textarea.block-input:focus {
     transition: opacity 0.15s ease;
 }
 
-.routine-list .routine-card:hover::before { opacity: 0.6; }
-
 .routine-row {
     position: relative;
     display: flex;
@@ -2292,10 +2493,8 @@ textarea.block-input:focus {
 }
 
 .routine-badge {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    flex: none;
+    z-index: 2;
 }
 
 .routine-detail { padding: 0 21px 18px 21px; }
@@ -2397,8 +2596,6 @@ textarea.block-input:focus {
 
 .calendar-list .calendar-card:last-child { border-bottom: none; }
 
-.calendar-list .calendar-card:hover::before { opacity: 0.6; }
-
 .calendar-row {
     display: flex;
     align-items: center;
@@ -2440,10 +2637,8 @@ textarea.block-input:focus {
 }
 
 .calendar-badge {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    flex: none;
+    z-index: 2;
 }
 
 .calendar-detail {
@@ -2502,6 +2697,360 @@ textarea.block-input:focus {
     .grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 620px) {
-    .grid-2 { grid-template-columns: 1fr; }
+/* --------------------------------------------------------------------------
+   Mobile ergonomics
+   -------------------------------------------------------------------------- */
+
+/* 16px inputs: anything under this makes iOS Safari zoom in on focus and
+   never zoom back out. Applies to every viewport, not just phones, so the
+   layout does not jump between breakpoints. */
+.input,
+.select select,
+.textarea,
+textarea.block-input,
+.picker-options li,
+.chip,
+.tag,
+.label,
+.btn-sm,
+.button.is-small,
+.nav-links a {
+    font-size: 16px;
+}
+
+.label { font-weight: 600; }
+.tag,
+.chip { padding: 7px 13px; }
+.btn-sm,
+.button.is-small { padding: 9px 13px; }
+
+/* The tag-detach ✕ is the only control in the app that silently destroys
+   data with no undo, so it gets the biggest target. */
+.tag-delete {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0 6px;
+    font-size: 18px;
+    border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+
+    /* --- viewport / page frame ------------------------------------------ */
+    :root {
+        --nav-height: 62px;
+    }
+
+    body {
+        overflow-wrap: break-word;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+        padding: 20px 16px calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* --- stacked columns (account page sidebar was 93px wide) ---------- */
+    .columns {
+        margin: -0.5rem;
+    }
+
+    .column.is-1,
+    .column.is-4,
+    .column.is-5,
+    .column.is-6,
+    .column.is-8,
+    .column.is-one-third,
+    .column.is-half {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    /* --- headings ------------------------------------------------------- */
+    .page-title {
+        font-size: 30px;
+    }
+
+    .title.is-1 {
+        font-size: 2.25rem;
+    }
+
+    .hero-body {
+        padding: 2rem 1rem;
+    }
+
+    /* --- rows that could not wrap -------------------------------------- */
+    .box-header,
+    .card-top,
+    .color-field,
+    .check-row,
+    .radio-label,
+    .actions,
+    .danger-zone,
+    .search-row,
+    .chip-add-form,
+    .goal-row,
+    .checkin-note,
+    .meta-row,
+    .rpe-row,
+    .report-nav,
+    .notification {
+        flex-wrap: wrap;
+    }
+
+    .box-header {
+        padding: 13px 14px;
+    }
+
+    .card-top {
+        gap: 6px;
+    }
+
+    .actions {
+        margin-top: 14px;
+    }
+
+    /* The 110px reserved for the RPE number left ~200px for the note. */
+    .goal-row strong {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .search-input-wrap {
+        min-width: 0;
+    }
+
+    .search-input-wrap .input {
+        padding-left: 34px;
+    }
+
+    .chip-add-form .input {
+        min-width: 0;
+    }
+
+    /* --- focus visibility (see :root --focus-ring) ---------------------- */
+    .input:focus,
+    .select select:focus,
+    .textarea:focus,
+    textarea.block-input:focus {
+        outline: 2px solid var(--focus-ring);
+        outline-offset: 1px;
+    }
+
+    /* --- tabs scroll instead of pushing the page sideways --------------- */
+    .tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tabs li {
+        flex: none;
+    }
+
+    .tabs li a {
+        display: block;
+        white-space: nowrap;
+    }
+
+    /* --- modals: full-bleed, header + footer always reachable ---------- */
+    .modal {
+        padding: max(8px, env(safe-area-inset-top, 0px))
+                 max(8px, env(safe-area-inset-right, 0px))
+                 max(8px, env(safe-area-inset-bottom, 0px))
+                 max(8px, env(safe-area-inset-left, 0px));
+    }
+
+    .modal-card {
+        margin: 0;
+        max-width: none;
+        max-height: 100%;
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    .modal-card-head,
+    .modal-card-body,
+    .modal-card-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .modal-card-foot .btn {
+        flex: 1 1 8rem;
+    }
+
+    /* --- report selector: drop the fixed widths ------------------------ */
+    .input-year,
+    .picker-period,
+    .picker-row .select select,
+    .report-nav .input,
+    .report-nav .select select {
+        width: 100%;
+    }
+
+    .picker-row .select,
+    .picker-row .field {
+        flex: 1 1 8rem;
+    }
+
+    .report-nav {
+        gap: 8px;
+    }
+
+    .nav-arrow {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* --- dropdown overlays the page instead of shoving it down ---------- */
+    .picker-add {
+        position: relative;
+    }
+
+    .picker-options {
+        position: absolute;
+        z-index: var(--z-dropdown);
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin-top: 4px;
+        max-height: 40dvh;
+        box-shadow: var(--shadow-warm);
+    }
+
+    .picker-options li {
+        padding: 10px;
+    }
+
+    /* --- long identifiers: CalDAV UIDs were silently clipped ------------ */
+    .tag-uid {
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .calendar-source,
+    .routine-schedule {
+        overflow-wrap: anywhere;
+    }
+
+    /* --- misc sizing --------------------------------------------------- */
+    .box-pad,
+    .box-body,
+    .box-header {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .search-advanced {
+        padding: 14px;
+    }
+
+    .checkin-note {
+        min-width: 0;
+    }
+
+    .box-title {
+        min-width: 0;
+    }
+
+    .tabs li a {
+        min-width: 0;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .stats {
+        gap: 12px 16px;
+    }
+
+    /* The 3px accent bar is invisible on touch (it is hover-only), so stop
+       paying 21px of width for it on a phone. */
+    .task-detail,
+    .session-detail,
+    .routine-detail,
+    .calendar-detail {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    textarea.block-input {
+        min-height: 220px;
+    }
+}
+
+/* Pointer-coarse only: enlarges controls on phones/tablets without changing
+   the layout on a narrow desktop window, and without shrinking a mouse
+   pointer's precision target. */
+@media (pointer: coarse) {
+
+    input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
+
+    .delete,
+    .button.is-delete,
+    .note-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0;
+    }
+
+    .button,
+    .btn {
+        min-height: 44px;
+    }
+
+    .theme-toggle {
+        min-height: 40px;
+    }
+
+    .color-field input[type="color"] {
+        width: 52px;
+        height: 44px;
+    }
+}
+
+/* Hover-only accents are unreachable on touch — and worse, the hover state
+   sticks after a tap, which reads as a "selected" card that does not exist.
+   Show the accent while the finger is down instead. */
+@media (hover: hover) and (pointer: fine) {
+    .session-list .session-card:hover::before,
+    .routine-list .routine-card:hover::before,
+    .calendar-list .calendar-card:hover::before {
+        opacity: 0.6;
+    }
+}
+
+@media (hover: none) {
+    .session-list .session-card:active::before,
+    .routine-list .routine-card:active::before,
+    .calendar-list .calendar-card:active::before {
+        opacity: 0.6;
+    }
+}
+
+/* Long rows: a double-tap should not zoom the page before the row responds. */
+.task-row,
+.session-row,
+.calendar-row,
+.routine-row,
+.search-input-wrap,
+.tabs {
+    touch-action: manipulation;
+}
+
+.confirm-message {
+    margin: 0;
+    overflow-wrap: anywhere;
 }

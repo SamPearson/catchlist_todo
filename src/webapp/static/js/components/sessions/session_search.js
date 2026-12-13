@@ -116,7 +116,7 @@ function sessionSearch() {
                 this.$dispatch('sessions-search', { sessions: sessions || [] });
             } catch (err) {
                 console.error('Error fetching sessions:', err);
-                alert('Error searching sessions: ' + err.message);
+                ui.toast('Error searching sessions: ' + err.message, { type: 'danger' });
             } finally {
                 this.loading = false;
             }

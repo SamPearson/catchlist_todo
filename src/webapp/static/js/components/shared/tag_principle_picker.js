@@ -15,6 +15,7 @@ function tagPrinciplePicker(config) {
         error: '',
 
         init() {
+            this.coarsePointer = window.matchMedia('(pointer: coarse)').matches;
             this.loadPools();
         },
 
@@ -57,6 +58,9 @@ function tagPrinciplePicker(config) {
         startTagSearch() {
             this.tagSearching = true;
             this.tagQuery = '';
+            // On a touch screen the virtual keyboard would cover the results
+            // list, so only auto-focus where there is room for it.
+            if (this.coarsePointer) return;
             this.$nextTick(() => {
                 if (this.$refs.tagInput) this.$refs.tagInput.focus();
             });
@@ -65,6 +69,7 @@ function tagPrinciplePicker(config) {
         cancelTagSearch() {
             this.tagSearching = false;
             this.tagQuery = '';
+            if (this.$refs.tagInput) this.$refs.tagInput.blur();
         },
 
         onTagFocusOut() {
@@ -88,6 +93,7 @@ function tagPrinciplePicker(config) {
                 this.attachedTags = [...this.attachedTags, tag];
                 this.tagQuery = '';
                 this.tagSearching = false;
+                if (this.$refs.tagInput) this.$refs.tagInput.blur();
             } catch (err) {
                 this.error = err.message;
             }
@@ -109,6 +115,7 @@ function tagPrinciplePicker(config) {
         startPrincipleSearch() {
             this.principleSearching = true;
             this.principleQuery = '';
+            if (this.coarsePointer) return;
             this.$nextTick(() => {
                 if (this.$refs.principleInput) this.$refs.principleInput.focus();
             });
@@ -117,6 +124,7 @@ function tagPrinciplePicker(config) {
         cancelPrincipleSearch() {
             this.principleSearching = false;
             this.principleQuery = '';
+            if (this.$refs.principleInput) this.$refs.principleInput.blur();
         },
 
         onPrincipleFocusOut() {
@@ -140,6 +148,7 @@ function tagPrinciplePicker(config) {
                 this.attachedPrinciples = [...this.attachedPrinciples, principle];
                 this.principleQuery = '';
                 this.principleSearching = false;
+                if (this.$refs.principleInput) this.$refs.principleInput.blur();
             } catch (err) {
                 this.error = err.message;
             }

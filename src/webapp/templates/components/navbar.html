@@ -1,5 +1,35 @@
 <header class="navbar" role="navigation" aria-label="main navigation"
-        x-data="{ isLoggedIn: api.getAuthToken() !== null, navOpen: false }">
+        x-data="{
+            isLoggedIn: api.getAuthToken() !== null,
+            navOpen: false,
+            lastFocus: null,
+            desktop: window.matchMedia('(min-width: 769px)'),
+            open() {
+                this.lastFocus = document.activeElement;
+                this.navOpen = true;
+                if (this.isMobile) ui.lockScroll();
+                this.$nextTick(() => {
+                    const first = this.$refs.panel && this.$refs.panel.querySelector('a');
+                    if (first) first.focus();
+                });
+            },
+            close(restoreFocus = false) {
+                if (!this.navOpen) return;
+                this.navOpen = false;
+                ui.unlockScroll();
+                if (restoreFocus) {
+                    const target = this.lastFocus || this.$refs.burger;
+                    if (target) target.focus();
+                    this.lastFocus = null;
+                }
+            },
+            toggle() { this.navOpen ? this.close() : this.open(); },
+            get isMobile() { return !this.desktop.matches; },
+            init() {
+                this.desktop.addEventListener('change', () => { if (!this.isMobile) this.close(); });
+            }
+        }"
+        @keydown.escape.window="close(true)">
     {% set current_path = request.path.rstrip('/') %}
     <div class="navbar-inner">
         <a class="brand" href="/" data-testid="navbar-brand-link">
@@ -7,29 +37,35 @@
             Catchlist
         </a>
 
-        <a role="button" class="navbar-burger" aria-label="menu"
-           data-testid="navbar-burger"
-           :class="{ 'is-active': navOpen }"
-           :aria-expanded="navOpen ? 'true' : 'false'"
-           @click="navOpen = !navOpen">
+        <button type="button" class="navbar-burger" aria-label="Menu" x-ref="burger"
+                data-testid="navbar-burger"
+                :class="{ 'is-active': navOpen }"
+                :aria-expanded="navOpen ? 'true' : 'false'"
+                aria-controls="nav-links"
+                @click="toggle()">
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
-        </a>
+        </button>
 
         {# Logged in navigation #}
         <template x-if="isLoggedIn">
-            <nav class="nav-links" :class="{ 'is-active': navOpen }">
-                <a href="/desk" data-testid="navbar-desk-link" {% if current_path == '/desk' %}class="active"{% endif %} @click="navOpen = false">Desk</a>
-                <a href="/tasks" data-testid="navbar-tasks-link" {% if current_path == '/tasks' %}class="active"{% endif %} @click="navOpen = false">Tasks</a>
-                <a href="/projects" data-testid="navbar-projects-link" {% if current_path == '/projects' %}class="active"{% endif %} @click="navOpen = false">Projects</a>
-                <a href="/routines" data-testid="navbar-routines-link" {% if current_path == '/routines' %}class="active"{% endif %} @click="navOpen = false">Routines</a>
-                <a href="/calendars" data-testid="navbar-calendars-link" {% if current_path == '/calendars' %}class="active"{% endif %} @click="navOpen = false">Calendars</a>
-                <a href="/tags" data-testid="navbar-tags-link" {% if current_path == '/tags' %}class="active"{% endif %} @click="navOpen = false">Tags</a>
-                <a href="/principles" data-testid="navbar-principles-link" {% if current_path == '/principles' %}class="active"{% endif %} @click="navOpen = false">Principles</a>
-                <a href="/reports" data-testid="navbar-reports-link" {% if current_path == '/reports' %}class="active"{% endif %} @click="navOpen = false">Reports</a>
+            <nav class="nav-links" id="nav-links" x-ref="panel"
+                 :class="{ 'is-active': navOpen }">
+                <a href="/desk" data-testid="navbar-desk-link" {% if current_path == '/desk' %}class="active"{% endif %} @click="close()">Desk</a>
+                <a href="/tasks" data-testid="navbar-tasks-link" {% if current_path == '/tasks' %}class="active"{% endif %} @click="close()">Tasks</a>
+                <a href="/projects" data-testid="navbar-projects-link" {% if current_path == '/projects' %}class="active"{% endif %} @click="close()">Projects</a>
+                <a href="/routines" data-testid="navbar-routines-link" {% if current_path == '/routines' %}class="active"{% endif %} @click="close()">Routines</a>
+                <a href="/calendars" data-testid="navbar-calendars-link" {% if current_path == '/calendars' %}class="active"{% endif %} @click="close()">Calendars</a>
+                <a href="/tags" data-testid="navbar-tags-link" {% if current_path == '/tags' %}class="active"{% endif %} @click="close()">Tags</a>
+                <a href="/principles" data-testid="navbar-principles-link" {% if current_path == '/principles' %}class="active"{% endif %} @click="close()">Principles</a>
+                <a href="/reports" data-testid="navbar-reports-link" {% if current_path == '/reports' %}class="active"{% endif %} @click="close()">Reports</a>
             </nav>
         </template>
+
+        {# Tapping outside the panel closes it. Purely presentational. #}
+        <div class="nav-backdrop" :class="{ 'is-active': navOpen }" aria-hidden="true"
+             @click="close(true)"></div>
 
         <div class="nav-actions">
             <button class="theme-toggle" id="theme-toggle" type="button" role="switch"
@@ -40,10 +76,12 @@
             {# Logged in buttons #}
             <template x-if="isLoggedIn">
                 <span class="nav-actions-group">
-                    <a class="btn btn-ghost" href="/auth/account" data-testid="navbar-account-button">
+                    <a class="btn btn-ghost" href="/auth/account" data-testid="navbar-account-button"
+                       @click="close()">
                         <i class="fas fa-user" aria-hidden="true"></i> Account
                     </a>
-                    <a class="btn btn-danger" href="/auth/logout" data-testid="navbar-logout-button">
+                    <a class="btn btn-danger" href="/auth/logout" data-testid="navbar-logout-button"
+                       @click="close()">
                         <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Log out
                     </a>
                 </span>
@@ -52,10 +90,12 @@
             {# Logged out buttons #}
             <template x-if="!isLoggedIn">
                 <span class="nav-actions-group">
-                    <a class="btn btn-primary" href="/auth/register" data-testid="navbar-register-button">
+                    <a class="btn btn-primary" href="/auth/register" data-testid="navbar-register-button"
+                       @click="close()">
                         <strong>Sign up</strong>
                     </a>
-                    <a class="btn btn-ghost" href="/auth/login" data-testid="navbar-login-button">
+                    <a class="btn btn-ghost" href="/auth/login" data-testid="navbar-login-button"
+                       @click="close()">
                         Log in
                     </a>
                 </span>

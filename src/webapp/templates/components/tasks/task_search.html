@@ -1,6 +1,6 @@
 {# Task Search Component #}
 {% macro task_search() %}
-<section class="box" x-data='taskSearch()' class="mb-4" data-testid="task-search-component">
+<section class="box mb-4" x-data='taskSearch()' data-testid="task-search-component">
 
     <div class="search-row">
         <div class="search-input-wrap" x-show="!expanded" data-testid="task-search-simple">
@@ -34,21 +34,21 @@
 
         <div class="grid-2">
             <div class="field">
-                <label class="label">Title</label>
+                <label class="label" for="task-search-title">Title</label>
                 <input class="input" type="text" x-model="filters.title"
                        @input="updateFilters()" placeholder="Search in task titles..."
-                       data-testid="task-search-title-input">
+                       data-testid="task-search-title-input" id="task-search-title">
             </div>
             <div class="field">
-                <label class="label">Description</label>
+                <label class="label" for="task-search-description">Description</label>
                 <input class="input" type="text" x-model="filters.description"
                        @input="updateFilters()" placeholder="Search in task descriptions..."
-                       data-testid="task-search-description-input">
+                       data-testid="task-search-description-input" id="task-search-description">
             </div>
         </div>
 
         <div class="field">
-            <label class="label">Status</label>
+            <div class="label">Status</div>
             <div class="check-group">
                 <label class="radio-label"><input type="checkbox" x-model="filters.status.open" value="open" @change="updateFilters()" data-testid="task-search-status-open-checkbox"> Open</label>
                 <label class="radio-label"><input type="checkbox" x-model="filters.status.waiting" value="waiting" @change="updateFilters()" data-testid="task-search-status-waiting-checkbox"> Waiting</label>
@@ -60,7 +60,7 @@
 
         <div class="grid-2">
             <div class="field">
-                <label class="label">Active Status</label>
+                <div class="label">Active Status</div>
                 <div class="check-group">
                     <label class="radio-label"><input type="radio" name="active-status" x-model="filters.activeStatus" value="active" @change="updateFilters()" data-testid="task-search-active-status-active-radio"> Active only</label>
                     <label class="radio-label"><input type="radio" name="active-status" x-model="filters.activeStatus" value="all" @change="updateFilters()" data-testid="task-search-active-status-all-radio"> All</label>
@@ -70,7 +70,7 @@
             </div>
 
             <div class="field">
-                <label class="label">Completion Status</label>
+                <div class="label">Completion Status</div>
                 <div class="check-group">
                     <label class="radio-label"><input type="radio" name="completion-status" x-model="filters.completionStatus" value="incomplete" @change="updateFilters()" data-testid="task-search-completion-status-incomplete-radio"> Incomplete only</label>
                     <label class="radio-label"><input type="radio" name="completion-status" x-model="filters.completionStatus" value="all" @change="updateFilters()" data-testid="task-search-completion-status-all-radio"> All</label>

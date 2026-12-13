@@ -118,7 +118,7 @@ function taskCard(initialTask) {
                 this.$dispatch('task-updated', updatedTask);
             } catch (err) {
                 console.error('Error completing task:', err);
-                alert('Error completing task: ' + err.message);
+                ui.toast('Error completing task: ' + err.message, { type: 'danger' });
             }
         },
 
@@ -129,7 +129,7 @@ function taskCard(initialTask) {
                 this.$dispatch('task-updated', updatedTask);
             } catch (err) {
                 console.error('Error uncompleting task:', err);
-                alert('Error uncompleting task: ' + err.message);
+                ui.toast('Error uncompleting task: ' + err.message, { type: 'danger' });
             }
         },
 
@@ -140,12 +140,17 @@ function taskCard(initialTask) {
                 this.$dispatch('task-updated', updatedTask);
             } catch (err) {
                 console.error('Error activating task:', err);
-                alert('Error activating task: ' + err.message);
+                ui.toast('Error activating task: ' + err.message, { type: 'danger' });
             }
         },
 
         async deleteTask() {
-            if (!confirm('Are you sure you want to delete this task? This action cannot be undone.')) {
+            if (!(await ui.confirm({
+                title: 'Delete task',
+                message: 'Are you sure you want to delete this task? This action cannot be undone.',
+                confirmLabel: 'Delete',
+                danger: true
+            }))) {
                 return;
             }
 
@@ -154,7 +159,7 @@ function taskCard(initialTask) {
                 this.$dispatch('task-deleted', { taskId: this.task.id });
             } catch (err) {
                 console.error('Error deleting task:', err);
-                alert('Error deleting task: ' + err.message);
+                ui.toast('Error deleting task: ' + err.message, { type: 'danger' });
             }
         },
 

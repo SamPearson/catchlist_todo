@@ -16,6 +16,22 @@ document.addEventListener('alpine:init', () => {
         },
         originalStatus: session.status,
 
+        init() {
+            this.deleteModalCtrl = ui.modalState(
+                () => this.showDeleteModal,
+                () => this.closeDeleteModal(),
+                () => this.$el.querySelector('.modal-card')
+            );
+            this.$watch('showDeleteModal', () => this.deleteModalCtrl.sync());
+        },
+
+        destroy() {
+            // Deleting the row removes this component from the DOM without
+            // ever closing the dialog, which would leave the body pinned
+            // at position: fixed forever.
+            if (this.deleteModalCtrl) this.deleteModalCtrl.teardown();
+        },
+
         statusTagClass() {
             switch (this.session.status) {
                 case 'scheduled': return 'tag-info';
@@ -117,10 +133,21 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        deleteSession() {
-            console.log('Session deleted:', this.formData);
+        closeDeleteModal() {
             this.showDeleteModal = false;
-            this.mode = 'view';
+        },
+
+        async deleteSession() {
+            try {
+                await api.delete(`/api/sessions/${this.session.id}`);
+                this.closeDeleteModal();
+                this.$dispatch('sessions-deleted', { sessionId: this.session.id });
+            } catch (err) {
+                console.error('Error deleting session:', err);
+                this.closeDeleteModal();
+                this.errors.submit = err.message || 'Error deleting session';
+                this.mode = 'view';
+            }
         }
     }));
 });

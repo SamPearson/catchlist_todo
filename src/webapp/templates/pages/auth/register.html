@@ -17,16 +17,20 @@
                         <div x-data="registerForm()">
                             <form @submit.prevent="handleSubmit">
                                 <div class="field">
-                                    <label class="label">Username</label>
+                                    <label class="label" for="register-username">Username</label>
                                     <div class="control has-icons-left">
                                         <input
                                             class="input"
                                             type="text"
+                                            autocomplete="username"
+                                            autocapitalize="none"
+                                            autocorrect="off"
+                                            spellcheck="false"
                                             placeholder="Choose a username"
                                             x-model="formData.username"
                                             :disabled="loading"
                                             data-testid="register-username-input"
-                                            required>
+                                            required id="register-username">
                                         <span class="icon is-small is-left">
                                             <i class="fas fa-user"></i>
                                         </span>
@@ -34,16 +38,18 @@
                                 </div>
 
                                 <div class="field">
-                                    <label class="label">Password</label>
+                                    <label class="label" for="register-password">Password</label>
                                     <div class="control has-icons-left">
                                         <input
                                             class="input"
                                             type="password"
+                                            autocomplete="new-password"
+                                            minlength="8"
                                             placeholder="Choose a secure password"
                                             x-model="formData.password"
                                             :disabled="loading"
                                             data-testid="register-password-input"
-                                            required>
+                                            required id="register-password">
                                         <span class="icon is-small is-left">
                                             <i class="fas fa-lock"></i>
                                         </span>

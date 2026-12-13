@@ -18,7 +18,10 @@
         <article class="calendar-card" x-data="calendarCard(calendar)" :data-testid="`calendar-card-${calendar.id}`" :class="{ 'card-inactive': !calendar.active }">
           <template x-if="mode === 'view'">
             <div>
-              <div class="calendar-row" @click="toggleExpand()" :data-testid="`calendar-item-${calendar.id}-minimized`">
+              <div class="calendar-row" @click="toggleExpand()"
+                   role="button" tabindex="0" :aria-expanded="expanded"
+                   @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()"
+                   :data-testid="`calendar-item-${calendar.id}-minimized`">
                 <span class="calendar-color" x-show="calendar.color" :style="`background-color: ${calendar.color}; color: ${calendar.color};`"></span>
                 <div class="calendar-title">
                   <h3 x-text="calendar.name"></h3>
@@ -90,23 +93,25 @@
                   <span x-text="errors.general"></span>
                 </div>
                 <div class="field">
-                  <label class="label" for="calendar-edit-name-input">Name <span class="req">*</span></label>
+                  <label class="label" :for="'calendar-edit-name-input-' + calendar.id">Name <span class="req">*</span></label>
                   <div class="control">
-                    <input class="input" type="text" id="calendar-edit-name-input" x-model="formData.name"
+                    <input class="input" type="text" :id="'calendar-edit-name-input-' + calendar.id" x-model="formData.name"
                            :class="{ 'is-danger': errors.name }" data-testid="calendar-edit-name-input">
                   </div>
                   <p class="help has-text-danger" x-show="errors.name" x-text="errors.name"></p>
                 </div>
                 <div class="field">
-                  <label class="label" for="calendar-edit-color-input">Color <span class="req">*</span></label>
-                  <div class="control">
-                    <input class="color-field" type="color" id="calendar-edit-color-input" x-model="formData.color"
+                  <label class="label" :for="'calendar-edit-color-input-' + calendar.id">Color <span class="req">*</span></label>
+                  <div class="color-field">
+                    <input type="color" :id="'calendar-edit-color-input-' + calendar.id" x-model="formData.color"
+                           :class="{ 'is-danger': errors.color }"
                            data-testid="calendar-edit-color-input">
+                    <span class="color-hex" x-text="formData.color"></span>
                   </div>
                   <p class="help has-text-danger" x-show="errors.color" x-text="errors.color"></p>
                 </div>
                 <div class="field">
-                  <label class="label">Tags</label>
+                  <div class="label">Tags</div>
                   <div class="control">
                     {{ tag_principle_picker('calendar', 'calendar.id', 'calendar.tags', 'calendar.principles', 'calendar-card') }}
                   </div>
@@ -130,11 +135,12 @@
             </div>
           </template>
 
-          <div class="modal is-active" x-show="actionModal.open" x-cloak data-testid="calendar-action-modal">
+          <div class="modal is-active" x-show="actionModal.open" x-cloak data-testid="calendar-action-modal"
+               role="dialog" aria-modal="true" :aria-labelledby="'calendar-action-title-' + calendar.id">
             <div class="modal-background" @click="closeActionModal()"></div>
-            <div class="modal-card">
+            <div class="modal-card" tabindex="-1">
               <header class="modal-card-head">
-                <p class="modal-card-title" x-text="actionModal.title"></p>
+                <p class="modal-card-title" :id="'calendar-action-title-' + calendar.id" x-text="actionModal.title"></p>
                 <button class="delete" type="button" @click="closeActionModal()" aria-label="close"></button>
               </header>
               <section class="modal-card-body">

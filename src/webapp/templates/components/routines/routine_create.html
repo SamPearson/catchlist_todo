@@ -2,7 +2,9 @@
 
 {% macro routine_create() %}
 <section class="box" x-data='routineCreate()' data-testid="routine-create-form">
-    <div class="box-header" @click="toggleExpand()" style="cursor: pointer;">
+    <div class="box-header" @click="toggleExpand()" style="cursor: pointer;"
+         role="button" tabindex="0" :aria-expanded="expanded"
+         @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()">
         <h2 class="box-title">
             <span class="icon">
                 <i class="fas fa-plus"></i>
@@ -20,29 +22,29 @@
         </div>
 
         <div class="field">
-            <label class="label">Routine Title <span class="req">*</span></label>
+            <label class="label" for="routine-create-routine-title">Routine Title <span class="req">*</span></label>
             <input class="input"
                    type="text"
                    x-model="formData.title"
                    placeholder="e.g. Morning Reading"
                    :class="{ 'is-danger': errors.title }"
-                   data-testid="routine-create-title-input">
+                   data-testid="routine-create-title-input" id="routine-create-routine-title">
             <p class="help has-text-danger" x-show="errors.title" x-text="errors.title"></p>
         </div>
 
         <div class="field">
-            <label class="label">Description</label>
+            <label class="label" for="routine-create-description">Description</label>
             <textarea class="textarea"
                       x-model="formData.description"
                       placeholder="What is this routine for?"
-                      rows="2"></textarea>
+                      rows="2" id="routine-create-description"></textarea>
         </div>
 
         <div class="field">
-            <label class="label">Repeat <span class="req">*</span></label>
+            <label class="label" for="routine-create-repeat">Repeat <span class="req">*</span></label>
             <div class="grid-2">
                 <div>
-                    <select class="select is-fullwidth" x-model="rrule.pattern" data-testid="routine-create-pattern-select">
+                    <select class="select is-fullwidth" x-model="rrule.pattern" data-testid="routine-create-pattern-select" id="routine-create-repeat">
                         <option value="none">Does not repeat</option>
                         <option value="daily">Every day</option>
                         <option value="weekly">Every week</option>
@@ -65,6 +67,8 @@
                 <div x-show="rrule.pattern === 'monthly'">
                     <input class="input"
                            type="number"
+                           inputmode="numeric"
+                           pattern="[0-9]*"
                            min="1"
                            max="31"
                            x-model.number="rrule.monthDay"
@@ -89,29 +93,29 @@
 
         <div class="grid-2">
             <div class="field">
-                <label class="label">Start Time</label>
+                <label class="label" for="routine-create-start-time">Start Time</label>
                 <input class="input"
                        type="time"
                        x-model="formData.start_time"
                        :class="{ 'is-danger': errors.start_time }"
-                       data-testid="routine-create-start-time-input">
+                       data-testid="routine-create-start-time-input" id="routine-create-start-time">
                 <p class="help has-text-danger" x-show="errors.start_time" x-text="errors.start_time"></p>
             </div>
             <div class="field">
-                <label class="label">End Time</label>
+                <label class="label" for="routine-create-end-time">End Time</label>
                 <input class="input"
                        type="time"
                        x-model="formData.end_time"
                        :class="{ 'is-danger': errors.end_time }"
-                       data-testid="routine-create-end-time-input">
+                       data-testid="routine-create-end-time-input" id="routine-create-end-time">
                 <p class="help has-text-danger" x-show="errors.end_time" x-text="errors.end_time"></p>
             </div>
         </div>
 
         <div class="grid-2">
             <div class="field">
-                <label class="label">Calendar</label>
-                <select class="select is-fullwidth" x-model="formData.calendar_id" data-testid="routine-create-calendar-select">
+                <label class="label" for="routine-create-calendar">Calendar</label>
+                <select class="select is-fullwidth" x-model="formData.calendar_id" data-testid="routine-create-calendar-select" id="routine-create-calendar">
                     <option value="">No calendar</option>
                     <template x-for="cal in calendars" :key="cal.id">
                         <option :value="cal.id" x-text="cal.name"></option>
@@ -119,9 +123,9 @@
                 </select>
             </div>
             <div class="field">
-                <label class="label">Status</label>
+                <label class="label" for="routine-create-status">Status</label>
                 <label class="check-row">
-                    <input type="checkbox" x-model="formData.active" data-testid="routine-create-active-checkbox">
+                    <input type="checkbox" x-model="formData.active" data-testid="routine-create-active-checkbox" id="routine-create-status">
                     <span>Active</span>
                 </label>
                 <p class="help">Active routines are ready to generate sessions.</p>

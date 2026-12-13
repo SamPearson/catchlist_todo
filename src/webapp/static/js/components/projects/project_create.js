@@ -55,7 +55,7 @@ function projectCreate() {
           delete payload.active;
         }
         const newProject = await api.post('/api/projects', payload);
-        console.log('New project created:', newProject);
+        window.debugLog('New project created:', newProject);
         this.$dispatch('project-created', { project: newProject });
         this.formData = {
           title: '',

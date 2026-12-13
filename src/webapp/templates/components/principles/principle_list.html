@@ -54,29 +54,29 @@
                     <template x-if="mode === 'edit'">
                         <div class="edit-form">
                             <div class="field">
-                                <label class="label">Title</label>
+                                <label class="label" :for="'principle-list-title-' + principle.id">Title</label>
                                 <input class="input" type="text" x-model="formData.title"
                                        data-testid="principle-edit-title-input"
-                                       :class="{ 'is-danger': errors.title }">
+                                       :class="{ 'is-danger': errors.title }" :id="'principle-list-title-' + principle.id">
                                 <p class="help has-text-danger" x-show="errors.title"
                                    x-text="errors.title"></p>
                             </div>
                             <div class="field">
-                                <label class="label">Description</label>
+                                <label class="label" :for="'principle-list-description-' + principle.id">Description</label>
                                 <textarea class="textarea" rows="2" x-model="formData.description"
-                                          data-testid="principle-edit-description-input"></textarea>
+                                          data-testid="principle-edit-description-input" :id="'principle-list-description-' + principle.id"></textarea>
                             </div>
                             <div class="field">
-                                <label class="label">Reason</label>
+                                <label class="label" :for="'principle-list-reason-' + principle.id">Reason</label>
                                 <textarea class="textarea" rows="2" x-model="formData.reason"
-                                          data-testid="principle-edit-reason-input"></textarea>
+                                          data-testid="principle-edit-reason-input" :id="'principle-list-reason-' + principle.id"></textarea>
                             </div>
                             <div class="field">
-                                <label class="label">Color</label>
+                                <label class="label" :for="'principle-list-color-' + principle.id">Color</label>
                                 <div class="color-field">
                                     <input type="color" x-model="formData.color"
                                            data-testid="principle-edit-color-input"
-                                           :class="{ 'is-danger': errors.color }">
+                                           :class="{ 'is-danger': errors.color }" :id="'principle-list-color-' + principle.id">
                                     <span class="color-hex" x-text="formData.color"></span>
                                 </div>
                                 <p class="help has-text-danger" x-show="errors.color"

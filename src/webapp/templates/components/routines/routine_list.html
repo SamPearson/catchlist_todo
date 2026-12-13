@@ -25,6 +25,8 @@
                             <div>
                                 <div class="routine-row"
                                      @click="toggleExpand()"
+                                     role="button" tabindex="0" :aria-expanded="expanded"
+                                     @keydown.enter.prevent="toggleExpand()" @keydown.space.prevent="toggleExpand()"
                                      :data-testid="`routine-item-${routine.id}-minimized`"
                                      style="cursor: pointer;">
                                     <span class="routine-color" x-show="calendarColor()"
@@ -115,12 +117,12 @@
                                         <p class="help">Sessions will be generated for each occurrence between the dates. Existing sessions on those dates are skipped.</p>
                                         <div class="grid-2">
                                             <div class="field">
-                                                <label class="label">Start Date</label>
-                                                <input class="input" type="date" x-model="genStartDate" :max="genEndDate || undefined" data-testid="routine-generate-start-date">
+                                                <label class="label" :for="'routine-list-start-date-' + routine.id">Start Date</label>
+                                                <input class="input" type="date" x-model="genStartDate" :max="genEndDate || undefined" data-testid="routine-generate-start-date" :id="'routine-list-start-date-' + routine.id">
                                             </div>
                                             <div class="field">
-                                                <label class="label">End Date</label>
-                                                <input class="input" type="date" x-model="genEndDate" :min="genStartDate || undefined" data-testid="routine-generate-end-date">
+                                                <label class="label" :for="'routine-list-end-date-' + routine.id">End Date</label>
+                                                <input class="input" type="date" x-model="genEndDate" :min="genStartDate || undefined" data-testid="routine-generate-end-date" :id="'routine-list-end-date-' + routine.id">
                                             </div>
                                         </div>
                                         <div class="check-row">
@@ -195,21 +197,21 @@
 
                                 <div class="box-body box-pad">
                                     <div class="field">
-                                        <label class="label">Routine Title <span class="req">*</span></label>
-                                        <input class="input" type="text" x-model="formData.title" :class="{ 'is-danger': errors.title }" data-testid="routine-edit-title-input">
+                                        <label class="label" :for="'routine-list-routine-title-' + routine.id">Routine Title <span class="req">*</span></label>
+                                        <input class="input" type="text" x-model="formData.title" :class="{ 'is-danger': errors.title }" data-testid="routine-edit-title-input" :id="'routine-list-routine-title-' + routine.id">
                                         <p class="help has-text-danger" x-show="errors.title" x-text="errors.title"></p>
                                     </div>
 
                                     <div class="field">
-                                        <label class="label">Description</label>
-                                        <textarea class="textarea" x-model="formData.description" rows="2"></textarea>
+                                        <label class="label" :for="'routine-list-description-' + routine.id">Description</label>
+                                        <textarea class="textarea" x-model="formData.description" rows="2" :id="'routine-list-description-' + routine.id"></textarea>
                                     </div>
 
                                     <div class="field">
-                                        <label class="label">Repeat</label>
+                                        <label class="label" :for="'routine-list-repeat-' + routine.id">Repeat</label>
                                         <div class="grid-2">
                                             <div>
-                                                <select class="select is-fullwidth" x-model="rrule.pattern" data-testid="routine-edit-pattern-select">
+                                                <select class="select is-fullwidth" x-model="rrule.pattern" data-testid="routine-edit-pattern-select" :id="'routine-list-repeat-' + routine.id">
                                                     <option value="none">Does not repeat</option>
                                                     <option value="daily">Every day</option>
                                                     <option value="weekly">Every week</option>
@@ -230,7 +232,7 @@
                                                 </select>
                                             </div>
                                             <div x-show="rrule.pattern === 'monthly'">
-                                                <input class="input" type="number" min="1" max="31" x-model.number="rrule.monthDay" data-testid="routine-edit-monthday-input">
+                                                <input class="input" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="31" x-model.number="rrule.monthDay" data-testid="routine-edit-monthday-input">
                                             </div>
                                         </div>
                                         <div x-show="rrule.pattern === 'weekdays'" class="mt-2">
@@ -246,19 +248,19 @@
 
                                     <div class="grid-2">
                                         <div class="field">
-                                            <label class="label">Start Time</label>
-                                            <input class="input" type="time" x-model="formData.start_time" data-testid="routine-edit-start-time-input">
+                                            <label class="label" :for="'routine-list-start-time-' + routine.id">Start Time</label>
+                                            <input class="input" type="time" x-model="formData.start_time" data-testid="routine-edit-start-time-input" :id="'routine-list-start-time-' + routine.id">
                                         </div>
                                         <div class="field">
-                                            <label class="label">End Time</label>
-                                            <input class="input" type="time" x-model="formData.end_time" data-testid="routine-edit-end-time-input">
+                                            <label class="label" :for="'routine-list-end-time-' + routine.id">End Time</label>
+                                            <input class="input" type="time" x-model="formData.end_time" data-testid="routine-edit-end-time-input" :id="'routine-list-end-time-' + routine.id">
                                         </div>
                                     </div>
 
                                     <div class="grid-2">
                                         <div class="field">
-                                            <label class="label">Calendar</label>
-                                            <select class="select is-fullwidth" x-model="formData.calendar_id" data-testid="routine-edit-calendar-select">
+                                            <label class="label" :for="'routine-list-calendar-' + routine.id">Calendar</label>
+                                            <select class="select is-fullwidth" x-model="formData.calendar_id" data-testid="routine-edit-calendar-select" :id="'routine-list-calendar-' + routine.id">
                                                 <option value="">No calendar</option>
                                                 <template x-for="cal in calendars" :key="cal.id">
                                                     <option :value="cal.id" x-text="cal.name"></option>
@@ -266,18 +268,18 @@
                                             </select>
                                         </div>
                                         <div class="field">
-                                            <label class="label">Status</label>
+                                            <label class="label" :for="'routine-list-status-' + routine.id">Status</label>
                                             <label class="check-row">
-                                                <input type="checkbox" x-model="formData.active" data-testid="routine-edit-active-checkbox">
+                                                <input type="checkbox" x-model="formData.active" data-testid="routine-edit-active-checkbox" :id="'routine-list-status-' + routine.id">
                                                 <span>Active</span>
                                             </label>
                                         </div>
                                     </div>
 
                                     <div class="field">
-                                        <label class="label">Apply time / title changes to existing sessions</label>
+                                        <label class="label" :for="'routine-list-apply-time-title-changes-to-existing-sessions-' + routine.id">Apply time / title changes to existing sessions</label>
                                         <label class="check-row">
-                                            <input type="checkbox" x-model="formData.cascade_future" data-testid="routine-edit-cascade-future-checkbox">
+                                            <input type="checkbox" x-model="formData.cascade_future" data-testid="routine-edit-cascade-future-checkbox" :id="'routine-list-apply-time-title-changes-to-existing-sessions-' + routine.id">
                                             <span>Future sessions (starting from now)</span>
                                         </label>
                                         <label class="check-row">
@@ -309,12 +311,13 @@
                             </div>
                         </template>
 
-                        <div x-cloak x-show="showDeleteModal" class="modal is-active" data-testid="routine-delete-modal">
-                            <div class="modal-background" @click="showDeleteModal = false"></div>
-                            <div class="modal-card">
+                        <div x-cloak x-show="showDeleteModal" class="modal is-active" data-testid="routine-delete-modal"
+                             role="dialog" aria-modal="true" :aria-labelledby="'routine-delete-title-' + routine.id">
+                            <div class="modal-background" @click="closeDeleteModal()"></div>
+                            <div class="modal-card" tabindex="-1">
                                 <header class="modal-card-head">
-                                    <p class="modal-card-title">Confirm Delete</p>
-                                    <button class="delete" aria-label="close" @click="showDeleteModal = false"></button>
+                                    <p class="modal-card-title" :id="'routine-delete-title-' + routine.id">Confirm Delete</p>
+                                    <button class="delete" aria-label="close" @click="closeDeleteModal()"></button>
                                 </header>
                                 <section class="modal-card-body">
                                     <p>Delete routine "<span x-text="routine.title"></span>"?</p>
@@ -325,7 +328,7 @@
                                         <i class="fas fa-trash"></i>
                                         Delete Routine
                                     </button>
-                                    <button class="btn btn-ghost" @click="showDeleteModal = false">Cancel</button>
+                                    <button class="btn btn-ghost" @click="closeDeleteModal()">Cancel</button>
                                 </footer>
                             </div>
                         </div>
