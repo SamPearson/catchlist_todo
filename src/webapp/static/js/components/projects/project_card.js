@@ -140,14 +140,18 @@ function projectCard(initialProject) {
         this.$dispatch('project-updated', updated);
       } catch (err) {
         console.error('Error activating project:', err);
-        alert(err.message || 'Error activating project.');
+        ui.toast(err.message || 'Error activating project.', { type: 'danger' });
       } finally {
         this.saving = false;
       }
     },
 
     async completeProject() {
-      if (!confirm('Complete this project?')) return;
+      if (!(await ui.confirm({
+        title: 'Complete project',
+        message: 'Complete this project?',
+        confirmLabel: 'Complete'
+      }))) return;
       this.saving = true;
       try {
         const updated = await api.patch(`/api/projects/${this.project.id}/complete`, {});
@@ -155,7 +159,7 @@ function projectCard(initialProject) {
         this.$dispatch('project-updated', updated);
       } catch (err) {
         console.error('Error completing project:', err);
-        alert(err.message || 'Error completing project.');
+        ui.toast(err.message || 'Error completing project.', { type: 'danger' });
       } finally {
         this.saving = false;
       }
@@ -169,14 +173,19 @@ function projectCard(initialProject) {
         this.$dispatch('project-updated', updated);
       } catch (err) {
         console.error('Error uncompleting project:', err);
-        alert(err.message || 'Error uncompleting project.');
+        ui.toast(err.message || 'Error uncompleting project.', { type: 'danger' });
       } finally {
         this.saving = false;
       }
     },
 
     async deleteProject() {
-      if (!confirm('Delete this project? All subtasks will be deleted. This cannot be undone.')) return;
+      if (!(await ui.confirm({
+        title: 'Delete project',
+        message: 'Delete this project? All subtasks will be deleted. This cannot be undone.',
+        confirmLabel: 'Delete',
+        danger: true
+      }))) return;
       this.saving = true;
       try {
         await api.delete(`/api/projects/${this.project.id}`);
@@ -229,7 +238,11 @@ function projectCard(initialProject) {
     },
 
     async detachSubtask(sub) {
-      if (!confirm(`Detach "${sub.title}" from this project?`)) return;
+      if (!(await ui.confirm({
+        title: 'Detach subtask',
+        message: `Detach "${sub.title}" from this project?`,
+        confirmLabel: 'Detach'
+      }))) return;
       try {
         await api.patch(`/api/tasks/${sub.id}/detach`);
         this.subtasks = this.subtasks.filter(t => t.id !== sub.id);

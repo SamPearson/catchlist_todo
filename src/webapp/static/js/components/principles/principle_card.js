@@ -72,7 +72,12 @@ function principleCard(initialPrinciple) {
         },
 
         async deletePrinciple() {
-            if (!confirm(`Are you sure you want to delete the principle "${this.principle.title}"? This will remove it from all associated items.`)) {
+            if (!(await ui.confirm({
+                title: 'Delete principle',
+                message: `Are you sure you want to delete the principle "${this.principle.title}"? This will remove it from all associated items.`,
+                confirmLabel: 'Delete',
+                danger: true
+            }))) {
                 return;
             }
 
@@ -81,7 +86,7 @@ function principleCard(initialPrinciple) {
                 this.$dispatch('principle-deleted', { principleId: this.principle.id });
             } catch (err) {
                 console.error('Error deleting principle:', err);
-                alert('Error deleting principle: ' + err.message);
+                ui.toast('Error deleting principle: ' + err.message, { type: 'danger' });
             }
         },
 

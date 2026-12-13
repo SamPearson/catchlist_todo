@@ -68,7 +68,12 @@ function tagCard(initialTag) {
         },
 
         async deleteTag() {
-            if (!confirm(`Are you sure you want to delete the tag "${this.tag.name}"? This will remove it from all associated items.`)) {
+            if (!(await ui.confirm({
+                title: 'Delete tag',
+                message: `Are you sure you want to delete the tag "${this.tag.name}"? This will remove it from all associated items.`,
+                confirmLabel: 'Delete',
+                danger: true
+            }))) {
                 return;
             }
 
@@ -77,7 +82,7 @@ function tagCard(initialTag) {
                 this.$dispatch('tag-deleted', { tagId: this.tag.id });
             } catch (err) {
                 console.error('Error deleting tag:', err);
-                alert('Error deleting tag: ' + err.message);
+                ui.toast('Error deleting tag: ' + err.message, { type: 'danger' });
             }
         },
 

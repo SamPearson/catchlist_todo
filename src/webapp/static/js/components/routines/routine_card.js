@@ -153,7 +153,7 @@ function routineCard(initialRoutine) {
         this.$dispatch('routine-updated', { routine: updated });
       } catch (err) {
         console.error('Error activating routine:', err);
-        alert(err.message || 'Error activating routine.');
+        ui.toast(err.message || 'Error activating routine.', { type: 'danger' });
       }
     },
 
@@ -164,7 +164,7 @@ function routineCard(initialRoutine) {
         this.$dispatch('routine-updated', { routine: updated });
       } catch (err) {
         console.error('Error deactivating routine:', err);
-        alert(err.message || 'Error deactivating routine.');
+        ui.toast(err.message || 'Error deactivating routine.', { type: 'danger' });
       }
     },
 
@@ -175,7 +175,7 @@ function routineCard(initialRoutine) {
         this.$dispatch('routine-deleted', { routineId: this.routine.id });
       } catch (err) {
         console.error('Error deleting routine:', err);
-        alert(err.message || 'Error deleting routine.');
+        ui.toast(err.message || 'Error deleting routine.', { type: 'danger' });
       }
     },
 

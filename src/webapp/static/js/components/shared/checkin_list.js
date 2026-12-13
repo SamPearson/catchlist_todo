@@ -42,7 +42,7 @@ function checkinList(config) {
 
         async addCheckin() {
             if (!this.newCheckin.notes || !this.newCheckin.notes.trim()) {
-                alert('Checkin note cannot be empty');
+                ui.toast('Checkin note cannot be empty', { type: 'danger' });
                 return;
             }
 
@@ -63,7 +63,7 @@ function checkinList(config) {
                 }
             } catch (err) {
                 console.error('Error adding checkin:', err);
-                alert('Error saving checkin: ' + err.message);
+                ui.toast('Error saving checkin: ' + err.message, { type: 'danger' });
             }
         },
 
@@ -71,7 +71,12 @@ function checkinList(config) {
             const checkin = this.checkins[index];
             if (!checkin) return;
 
-            if (!confirm('Are you sure you want to delete this checkin?')) {
+            if (!(await ui.confirm({
+                title: 'Delete checkin',
+                message: 'Are you sure you want to delete this checkin?',
+                confirmLabel: 'Delete',
+                danger: true
+            }))) {
                 return;
             }
 
@@ -80,7 +85,7 @@ function checkinList(config) {
                 this.checkins.splice(index, 1);
             } catch (err) {
                 console.error('Error deleting checkin:', err);
-                alert('Error deleting checkin: ' + err.message);
+                ui.toast('Error deleting checkin: ' + err.message, { type: 'danger' });
             }
         }
     };

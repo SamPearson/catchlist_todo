@@ -147,7 +147,7 @@ function calendarCard(initialCalendar) {
       } catch (err) {
         this.actionModal.saving = false;
         this.actionModal.open = false;
-        alert(err.message);
+        ui.toast(err.message, { type: 'danger' });
       }
     },
 
