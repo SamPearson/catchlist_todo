@@ -19,6 +19,21 @@ function calendarCard(initialCalendar) {
       confirmLabel: '',
     },
 
+    init() {
+      this.actionModalCtrl = ui.modalState(
+        () => this.actionModal.open,
+        () => this.closeActionModal(),
+        () => this.$el.querySelector('.modal-card')
+      );
+      this.$watch('actionModal.open', () => this.actionModalCtrl.sync());
+    },
+
+    destroy() {
+      // deleting the calendar removes the open dialog without ever closing
+      // it, which would leave the body pinned at position: fixed forever
+      if (this.actionModalCtrl) this.actionModalCtrl.teardown();
+    },
+
     toggleExpand() {
       this.expanded = !this.expanded;
     },

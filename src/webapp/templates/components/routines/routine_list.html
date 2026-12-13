@@ -309,12 +309,13 @@
                             </div>
                         </template>
 
-                        <div x-cloak x-show="showDeleteModal" class="modal is-active" data-testid="routine-delete-modal">
-                            <div class="modal-background" @click="showDeleteModal = false"></div>
-                            <div class="modal-card">
+                        <div x-cloak x-show="showDeleteModal" class="modal is-active" data-testid="routine-delete-modal"
+                             role="dialog" aria-modal="true" :aria-labelledby="'routine-delete-title-' + routine.id">
+                            <div class="modal-background" @click="closeDeleteModal()"></div>
+                            <div class="modal-card" tabindex="-1">
                                 <header class="modal-card-head">
-                                    <p class="modal-card-title">Confirm Delete</p>
-                                    <button class="delete" aria-label="close" @click="showDeleteModal = false"></button>
+                                    <p class="modal-card-title" :id="'routine-delete-title-' + routine.id">Confirm Delete</p>
+                                    <button class="delete" aria-label="close" @click="closeDeleteModal()"></button>
                                 </header>
                                 <section class="modal-card-body">
                                     <p>Delete routine "<span x-text="routine.title"></span>"?</p>
@@ -325,7 +326,7 @@
                                         <i class="fas fa-trash"></i>
                                         Delete Routine
                                     </button>
-                                    <button class="btn btn-ghost" @click="showDeleteModal = false">Cancel</button>
+                                    <button class="btn btn-ghost" @click="closeDeleteModal()">Cancel</button>
                                 </footer>
                             </div>
                         </div>

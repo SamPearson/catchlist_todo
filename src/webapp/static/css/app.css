@@ -1985,6 +1985,7 @@ textarea.block-input:focus {
     display: none;
     align-items: center;
     justify-content: center;
+    overscroll-behavior: contain;
 }
 
 .modal.is-active { display: flex; }
@@ -1998,11 +1999,16 @@ textarea.block-input:focus {
 
 .modal-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
     margin: 0 20px;
     max-width: 480px;
     width: 100%;
-    max-height: calc(100vh - 80px);
-    overflow-y: auto;
+    /* vh first for browsers without dvh, then dvh so mobile browser chrome
+       collapsing never pushes the header/footer off-screen */
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--gold);
     border-radius: 8px;
