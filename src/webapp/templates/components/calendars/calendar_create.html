@@ -26,9 +26,11 @@
     <div class="grid-2">
       <div class="field">
         <label class="label" for="calendar-create-color-input">Color <span class="req">*</span></label>
-        <div class="control">
-          <input class="color-field" type="color" id="calendar-create-color-input" x-model="formData.color"
+        <div class="color-field">
+          <input type="color" id="calendar-create-color-input" x-model="formData.color"
+                 :class="{ 'is-danger': errors.color }"
                  data-testid="calendar-create-color-input">
+          <span class="color-hex" x-text="formData.color"></span>
         </div>
         <p class="help has-text-danger" x-show="errors.color" x-text="errors.color"></p>
       </div>

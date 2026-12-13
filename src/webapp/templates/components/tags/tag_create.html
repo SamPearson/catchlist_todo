@@ -12,21 +12,21 @@
     <div class="box-body" x-show="expanded">
         <div class="grid-2">
             <div class="field">
-                <label class="label">Tag Name <span class="req">*</span></label>
+                <label class="label" for="tag-create-tag-name">Tag Name <span class="req">*</span></label>
                 <input class="input" type="text" x-model="formData.name"
                        placeholder="e.g. work, home, urgent"
                        data-testid="tag-create-name-input"
-                       :class="{ 'is-danger': errors.name }">
+                       :class="{ 'is-danger': errors.name }" id="tag-create-tag-name">
                 <p class="help has-text-danger" x-show="errors.name"
                    x-text="errors.name" data-testid="tag-create-name-error"></p>
             </div>
 
             <div class="field">
-                <label class="label">Color <span class="req">*</span></label>
+                <label class="label" for="tag-create-color">Color <span class="req">*</span></label>
                 <div class="color-field">
                     <input type="color" x-model="formData.color"
                            data-testid="tag-create-color-input"
-                           :class="{ 'is-danger': errors.color }">
+                           :class="{ 'is-danger': errors.color }" id="tag-create-color">
                     <span class="color-hex" x-text="formData.color"></span>
                 </div>
                 <p class="help has-text-danger" x-show="errors.color"

@@ -134,24 +134,24 @@
                     <!-- Edit Mode -->
                     <div class="edit-form" x-show="mode === 'edit'">
                         <div class="field">
-                            <label class="label">Task Title <span class="req">*</span></label>
+                            <label class="label" :for="'task-list-task-title-' + task.id">Task Title <span class="req">*</span></label>
                             <input class="input" type="text" x-model="formData.title"
                                    placeholder="Enter task title"
-                                   :class="{ 'is-danger': errors.title }">
+                                   :class="{ 'is-danger': errors.title }" :id="'task-list-task-title-' + task.id">
                             <p class="help has-text-danger" x-show="errors.title" x-text="errors.title"></p>
                         </div>
 
                         <div class="field">
-                            <label class="label">Description</label>
+                            <label class="label" :for="'task-list-description-' + task.id">Description</label>
                             <textarea class="textarea" x-model="formData.description"
                                       placeholder="Add details about this task (optional)"
-                                      rows="4"></textarea>
+                                      rows="4" :id="'task-list-description-' + task.id"></textarea>
                         </div>
 
                         <div class="grid-2">
                             <div class="field">
-                                <label class="label">Status</label>
-                                <select class="select is-fullwidth" x-model="formData.status">
+                                <label class="label" :for="'task-list-status-' + task.id">Status</label>
+                                <select class="select is-fullwidth" x-model="formData.status" :id="'task-list-status-' + task.id">
                                     <option value="open">Open</option>
                                     <option value="waiting">Waiting</option>
                                     <option value="deferred">Deferred</option>
@@ -160,9 +160,9 @@
                                 </select>
                             </div>
                             <div class="field">
-                                <label class="label">Active Status</label>
+                                <label class="label" :for="'task-list-active-status-' + task.id">Active Status</label>
                                 <label class="check-row">
-                                    <input type="checkbox" x-model="formData.active">
+                                    <input type="checkbox" x-model="formData.active" :id="'task-list-active-status-' + task.id">
                                     Active (in working set)
                                 </label>
                                 <p class="help">Uncheck to move to someday/maybe</p>
@@ -170,7 +170,7 @@
                         </div>
 
                         <div class="field" x-show="task.project_id">
-                            <label class="label">Project</label>
+                            <div class="label">Project</div>
                             <div class="placeholder-box">
                                 <i class="fas fa-folder has-text-link"></i>
                                 This task is a subtask of Project #<span x-text="task.project_id"></span>

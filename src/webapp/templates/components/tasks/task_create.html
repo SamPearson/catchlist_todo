@@ -11,27 +11,27 @@
 
     <div class="box-body" x-show="expanded">
         <div class="field">
-            <label class="label">Task Title <span class="req">*</span></label>
+            <label class="label" for="task-create-task-title">Task Title <span class="req">*</span></label>
             <input class="input" type="text" x-model="formData.title"
                    placeholder="Enter task title"
                    data-testid="task-create-title-input"
-                   :class="{ 'is-danger': errors.title }">
+                   :class="{ 'is-danger': errors.title }" id="task-create-task-title">
             <p class="help has-text-danger" x-show="errors.title"
                x-text="errors.title" data-testid="task-create-title-error"></p>
         </div>
 
         <div class="field">
-            <label class="label">Description</label>
+            <label class="label" for="task-create-description">Description</label>
             <textarea class="textarea" x-model="formData.description"
                       placeholder="Add details about this task (optional)"
-                      data-testid="task-create-description-input" rows="4"></textarea>
+                      data-testid="task-create-description-input" rows="4" id="task-create-description"></textarea>
         </div>
 
         <div class="grid-2">
             <div class="field">
-                <label class="label">Status</label>
+                <label class="label" for="task-create-status">Status</label>
                 <select class="select is-fullwidth" x-model="formData.status"
-                        data-testid="task-create-status-select">
+                        data-testid="task-create-status-select" id="task-create-status">
                     <option value="open">Open</option>
                     <option value="waiting">Waiting</option>
                     <option value="deferred">Deferred</option>

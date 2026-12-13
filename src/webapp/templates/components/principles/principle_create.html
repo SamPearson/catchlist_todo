@@ -11,36 +11,36 @@
 
     <div class="box-body" x-show="expanded">
         <div class="field">
-            <label class="label">Title <span class="req">*</span></label>
+            <label class="label" for="principle-create-title">Title <span class="req">*</span></label>
             <input class="input" type="text" x-model="formData.title"
                    placeholder="e.g. Be dependable, Prioritize health"
                    data-testid="principle-create-title-input"
-                   :class="{ 'is-danger': errors.title }">
+                   :class="{ 'is-danger': errors.title }" id="principle-create-title">
             <p class="help has-text-danger" x-show="errors.title"
                x-text="errors.title" data-testid="principle-create-title-error"></p>
         </div>
 
         <div class="field">
-            <label class="label">Description</label>
+            <label class="label" for="principle-create-description">Description</label>
             <textarea class="textarea" rows="2" x-model="formData.description"
                       placeholder="What this principle means in practice"
-                      data-testid="principle-create-description-input"></textarea>
+                      data-testid="principle-create-description-input" id="principle-create-description"></textarea>
         </div>
 
         <div class="field">
-            <label class="label">Reason</label>
+            <label class="label" for="principle-create-reason">Reason</label>
             <textarea class="textarea" rows="2" x-model="formData.reason"
                       placeholder="Why this principle matters to you"
-                      data-testid="principle-create-reason-input"></textarea>
+                      data-testid="principle-create-reason-input" id="principle-create-reason"></textarea>
             <p class="help">Together, description and reason form your pocket motivation statement.</p>
         </div>
 
         <div class="field">
-            <label class="label">Color <span class="req">*</span></label>
+            <label class="label" for="principle-create-color">Color <span class="req">*</span></label>
             <div class="color-field">
                 <input type="color" x-model="formData.color"
                        data-testid="principle-create-color-input"
-                       :class="{ 'is-danger': errors.color }">
+                       :class="{ 'is-danger': errors.color }" id="principle-create-color">
                 <span class="color-hex" x-text="formData.color"></span>
             </div>
             <p class="help has-text-danger" x-show="errors.color"

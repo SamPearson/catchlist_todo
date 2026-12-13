@@ -14,18 +14,18 @@
         <!-- Date Range -->
         <div class="grid-2">
             <div class="field">
-                <label class="label">Start Date</label>
-                <input type="datetime-local" x-model="dateRange.start" class="input" data-testid="session-search-start-input">
+                <label class="label" for="session-search-start-date">Start Date</label>
+                <input type="datetime-local" x-model="dateRange.start" class="input" data-testid="session-search-start-input" id="session-search-start-date">
             </div>
             <div class="field">
-                <label class="label">End Date</label>
-                <input type="datetime-local" x-model="dateRange.end" class="input" data-testid="session-search-end-input">
+                <label class="label" for="session-search-end-date">End Date</label>
+                <input type="datetime-local" x-model="dateRange.end" class="input" data-testid="session-search-end-input" id="session-search-end-date">
             </div>
         </div>
 
         <!-- Status Filter -->
         <div class="field">
-            <label class="label">Status</label>
+            <div class="label">Status</div>
             <div class="check-group">
                 <label class="radio-label">
                     <input type="checkbox" x-model="filters.status.scheduled" data-testid="session-search-status-scheduled-checkbox">
@@ -48,7 +48,7 @@
 
         <!-- Tags Filter -->
         <div class="field">
-            <label class="label">Tags</label>
+            <div class="label">Tags</div>
             <div class="chip-row">
                 <template x-for="(tag, index) in filters.tags" :key="index">
                     <span class="chip">
@@ -71,7 +71,7 @@
 
         <!-- Principles Filter -->
         <div class="field">
-            <label class="label">Principles</label>
+            <div class="label">Principles</div>
             <div class="chip-row">
                 <template x-for="(principle, index) in filters.principles" :key="index">
                     <span class="chip">

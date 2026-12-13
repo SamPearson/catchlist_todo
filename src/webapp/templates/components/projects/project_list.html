@@ -74,19 +74,19 @@
                         <div x-show="showActivateForm" class="edit-form mt-2">
                             <p class="section-title has-text-danger">Activation requires a win condition, reason, and next step</p>
                             <div class="field">
-                                <label class="label">Win Condition <span class="req">*</span></label>
+                                <label class="label" :for="'project-list-win-condition-activate-' + project.id">Win Condition <span class="req">*</span></label>
                                 <textarea class="textarea" x-model="formData.win_condition"
-                                          placeholder="What does done look like?" rows="2"></textarea>
+                                          placeholder="What does done look like?" rows="2" :id="'project-list-win-condition-activate-' + project.id"></textarea>
                             </div>
                             <div class="field">
-                                <label class="label">Reason <span class="req">*</span></label>
+                                <label class="label" :for="'project-list-reason-activate-' + project.id">Reason <span class="req">*</span></label>
                                 <textarea class="textarea" x-model="formData.reason"
-                                          placeholder="Why does this matter?" rows="2"></textarea>
+                                          placeholder="Why does this matter?" rows="2" :id="'project-list-reason-activate-' + project.id"></textarea>
                             </div>
                             <div class="field">
-                                <label class="label">Next Step <span class="req">*</span></label>
+                                <label class="label" :for="'project-list-next-step-activate-' + project.id">Next Step <span class="req">*</span></label>
                                 <input class="input" type="text" x-model="formData.next_step"
-                                       placeholder="What is the very next action?">
+                                       placeholder="What is the very next action?" :id="'project-list-next-step-activate-' + project.id">
                             </div>
                             <div class="actions">
                                 <button class="btn btn-ghost" @click="cancelActivate()">
@@ -242,41 +242,41 @@
                         </div>
 
                         <div class="field">
-                            <label class="label">Project Title <span class="req">*</span></label>
+                            <label class="label" :for="'project-list-project-title-' + project.id">Project Title <span class="req">*</span></label>
                             <input class="input" type="text" x-model="formData.title"
                                    placeholder="Enter project title"
-                                   :class="{ 'is-danger': errors.title }">
+                                   :class="{ 'is-danger': errors.title }" :id="'project-list-project-title-' + project.id">
                             <p class="help has-text-danger" x-show="errors.title" x-text="errors.title"></p>
                         </div>
 
                         <div class="field">
-                            <label class="label">Description</label>
+                            <label class="label" :for="'project-list-description-' + project.id">Description</label>
                             <textarea class="textarea" x-model="formData.description"
-                                      placeholder="What is this project about?" rows="3"></textarea>
+                                      placeholder="What is this project about?" rows="3" :id="'project-list-description-' + project.id"></textarea>
                         </div>
 
                         <div class="field">
-                            <label class="label">Win Condition</label>
+                            <label class="label" :for="'project-list-win-condition-' + project.id">Win Condition</label>
                             <textarea class="textarea" x-model="formData.win_condition"
-                                      placeholder="What does done look like?" rows="2"></textarea>
+                                      placeholder="What does done look like?" rows="2" :id="'project-list-win-condition-' + project.id"></textarea>
                         </div>
 
                         <div class="field">
-                            <label class="label">Reason</label>
+                            <label class="label" :for="'project-list-reason-' + project.id">Reason</label>
                             <textarea class="textarea" x-model="formData.reason"
-                                      placeholder="Why does this matter?" rows="2"></textarea>
+                                      placeholder="Why does this matter?" rows="2" :id="'project-list-reason-' + project.id"></textarea>
                         </div>
 
                         <div class="field">
-                            <label class="label">Next Step</label>
+                            <label class="label" :for="'project-list-next-step-' + project.id">Next Step</label>
                             <input class="input" type="text" x-model="formData.next_step"
-                                   placeholder="What is the very next action?">
+                                   placeholder="What is the very next action?" :id="'project-list-next-step-' + project.id">
                         </div>
 
                         <div class="grid-2">
                             <div class="field">
-                                <label class="label">Status</label>
-                                <select class="select is-fullwidth" x-model="formData.status">
+                                <label class="label" :for="'project-list-status-' + project.id">Status</label>
+                                <select class="select is-fullwidth" x-model="formData.status" :id="'project-list-status-' + project.id">
                                     <option value="open">Open</option>
                                     <option value="waiting">Waiting</option>
                                     <option value="deferred">Deferred</option>

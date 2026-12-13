@@ -16,9 +16,9 @@
         {# Day #}
         <template x-if="reportType === 'day'">
             <div class="field">
-                <label class="label">Date</label>
+                <label class="label" for="report-selector-date">Date</label>
                 <div class="picker-row">
-                    <input class="input" type="date" x-model="day.date">
+                    <input class="input" type="date" x-model="day.date" id="report-selector-date">
                 </div>
             </div>
         </template>
@@ -26,9 +26,9 @@
         {# Week #}
         <template x-if="reportType === 'week'">
             <div class="field">
-                <label class="label">Any date within the week</label>
+                <label class="label" for="report-selector-any-date-within-the-week">Any date within the week</label>
                 <div class="picker-row">
-                    <input class="input" type="date" x-model="week.date">
+                    <input class="input" type="date" x-model="week.date" id="report-selector-any-date-within-the-week">
                 </div>
             </div>
         </template>
@@ -36,9 +36,9 @@
         {# Month #}
         <template x-if="reportType === 'month'">
             <div class="field">
-                <label class="label">Month</label>
+                <label class="label" for="report-selector-month">Month</label>
                 <div class="picker-row">
-                    <select class="select" style="width: 12rem;" x-model.number="month.month">
+                    <select class="select" style="width: 12rem;" x-model.number="month.month" id="report-selector-month">
                         <option value="1">January</option>
                         <option value="2">February</option>
                         <option value="3">March</option>

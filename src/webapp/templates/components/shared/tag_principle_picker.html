@@ -25,7 +25,7 @@
 
     {# ============ Tags ============ #}
     <div class="field">
-        <label class="label"><i class="fas fa-tags"></i> Tags</label>
+        <div class="label"><i class="fas fa-tags"></i> Tags</div>
 
         <div class="chip-row" x-show="attachedTags.length" data-testid="picker-tags-chip-row">
             <template x-for="tag in attachedTags" :key="tag.id">
@@ -77,7 +77,7 @@
 
     {# ============ Principles ============ #}
     <div class="field">
-        <label class="label"><i class="fas fa-compass"></i> Principles</label>
+        <div class="label"><i class="fas fa-compass"></i> Principles</div>
 
         <div class="chip-row" x-show="attachedPrinciples.length" data-testid="picker-principles-chip-row">
             <template x-for="principle in attachedPrinciples" :key="principle.id">

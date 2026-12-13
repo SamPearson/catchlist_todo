@@ -47,19 +47,19 @@
                     <template x-if="mode === 'edit'">
                         <div class="edit-form">
                             <div class="field">
-                                <label class="label">Tag Name</label>
+                                <label class="label" :for="'tag-list-tag-name-' + tag.id">Tag Name</label>
                                 <input class="input" type="text" x-model="formData.name"
                                        data-testid="tag-edit-name-input"
-                                       :class="{ 'is-danger': errors.name }">
+                                       :class="{ 'is-danger': errors.name }" :id="'tag-list-tag-name-' + tag.id">
                                 <p class="help has-text-danger" x-show="errors.name"
                                    x-text="errors.name"></p>
                             </div>
                             <div class="field">
-                                <label class="label">Color</label>
+                                <label class="label" :for="'tag-list-color-' + tag.id">Color</label>
                                 <div class="color-field">
                                     <input type="color" x-model="formData.color"
                                            data-testid="tag-edit-color-input"
-                                           :class="{ 'is-danger': errors.color }">
+                                           :class="{ 'is-danger': errors.color }" :id="'tag-list-color-' + tag.id">
                                     <span class="color-hex" x-text="formData.color"></span>
                                 </div>
                                 <p class="help has-text-danger" x-show="errors.color"

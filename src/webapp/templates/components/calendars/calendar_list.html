@@ -90,23 +90,25 @@
                   <span x-text="errors.general"></span>
                 </div>
                 <div class="field">
-                  <label class="label" for="calendar-edit-name-input">Name <span class="req">*</span></label>
+                  <label class="label" :for="'calendar-edit-name-input-' + calendar.id">Name <span class="req">*</span></label>
                   <div class="control">
-                    <input class="input" type="text" id="calendar-edit-name-input" x-model="formData.name"
+                    <input class="input" type="text" :id="'calendar-edit-name-input-' + calendar.id" x-model="formData.name"
                            :class="{ 'is-danger': errors.name }" data-testid="calendar-edit-name-input">
                   </div>
                   <p class="help has-text-danger" x-show="errors.name" x-text="errors.name"></p>
                 </div>
                 <div class="field">
-                  <label class="label" for="calendar-edit-color-input">Color <span class="req">*</span></label>
-                  <div class="control">
-                    <input class="color-field" type="color" id="calendar-edit-color-input" x-model="formData.color"
+                  <label class="label" :for="'calendar-edit-color-input-' + calendar.id">Color <span class="req">*</span></label>
+                  <div class="color-field">
+                    <input type="color" :id="'calendar-edit-color-input-' + calendar.id" x-model="formData.color"
+                           :class="{ 'is-danger': errors.color }"
                            data-testid="calendar-edit-color-input">
+                    <span class="color-hex" x-text="formData.color"></span>
                   </div>
                   <p class="help has-text-danger" x-show="errors.color" x-text="errors.color"></p>
                 </div>
                 <div class="field">
-                  <label class="label">Tags</label>
+                  <div class="label">Tags</div>
                   <div class="control">
                     {{ tag_principle_picker('calendar', 'calendar.id', 'calendar.tags', 'calendar.principles', 'calendar-card') }}
                   </div>

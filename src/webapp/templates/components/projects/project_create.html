@@ -20,62 +20,62 @@
         </div>
 
         <div class="field">
-            <label class="label">Project Title <span class="req">*</span></label>
+            <label class="label" for="project-create-project-title">Project Title <span class="req">*</span></label>
             <input class="input"
                    type="text"
                    x-model="formData.title"
                    placeholder="e.g. Launch the Catchlist marketing site"
                    :class="{ 'is-danger': errors.title }"
-                   data-testid="project-create-title-input">
+                   data-testid="project-create-title-input" id="project-create-project-title">
             <p class="help has-text-danger" x-show="errors.title" x-text="errors.title"></p>
         </div>
 
         <div class="field">
-            <label class="label">Description</label>
+            <label class="label" for="project-create-description">Description</label>
             <textarea class="textarea"
                       x-model="formData.description"
                       placeholder="What is this project about?"
-                      rows="3"></textarea>
+                      rows="3" id="project-create-description"></textarea>
         </div>
 
         <div class="grid-2">
             <div class="field">
-                <label class="label">Win Condition</label>
+                <label class="label" for="project-create-win-condition">Win Condition</label>
                 <textarea class="textarea"
                           x-model="formData.win_condition"
                           placeholder="What does done look like?"
                           rows="2"
                           :class="{ 'is-danger': errors.win_condition }"
-                          data-testid="project-create-win-condition-input"></textarea>
+                          data-testid="project-create-win-condition-input" id="project-create-win-condition"></textarea>
                 <p class="help has-text-danger" x-show="errors.win_condition" x-text="errors.win_condition"></p>
             </div>
             <div class="field">
-                <label class="label">Next Step</label>
+                <label class="label" for="project-create-next-step">Next Step</label>
                 <input class="input"
                        type="text"
                        x-model="formData.next_step"
                        placeholder="What is the very next action?"
                        :class="{ 'is-danger': errors.next_step }"
-                       data-testid="project-create-next-step-input">
+                       data-testid="project-create-next-step-input" id="project-create-next-step">
                 <p class="help has-text-danger" x-show="errors.next_step" x-text="errors.next_step"></p>
             </div>
         </div>
 
         <div class="field">
-            <label class="label">Reason</label>
+            <label class="label" for="project-create-reason">Reason</label>
             <textarea class="textarea"
                       x-model="formData.reason"
                       placeholder="Why does this matter?"
                       rows="2"
                       :class="{ 'is-danger': errors.reason }"
-                      data-testid="project-create-reason-input"></textarea>
+                      data-testid="project-create-reason-input" id="project-create-reason"></textarea>
             <p class="help has-text-danger" x-show="errors.reason" x-text="errors.reason"></p>
         </div>
 
         <div class="grid-2">
             <div class="field">
-                <label class="label">Status</label>
-                <select class="select is-fullwidth" x-model="formData.status">
+                <label class="label" for="project-create-status">Status</label>
+                <select class="select is-fullwidth" x-model="formData.status" id="project-create-status">
                     <option value="open">Open</option>
                     <option value="waiting">Waiting</option>
                     <option value="deferred">Deferred</option>
@@ -84,9 +84,9 @@
                 </select>
             </div>
             <div class="field">
-                <label class="label">Start as Active</label>
+                <label class="label" for="project-create-start-as-active">Start as Active</label>
                 <label class="check-row">
-                    <input type="checkbox" x-model="formData.active">
+                    <input type="checkbox" x-model="formData.active" id="project-create-start-as-active">
                     <span>Active (in working set)</span>
                 </label>
                 <p class="help">Requires a win condition, reason, and next step.</p>

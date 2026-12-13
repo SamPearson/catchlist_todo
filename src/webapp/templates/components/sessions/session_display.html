@@ -95,23 +95,23 @@
         <div class="grid-2">
             <!-- Start Time -->
             <div class="field">
-                <label class="label">Start Time <span class="req">*</span></label>
-                <input type="datetime-local" x-model="formData.start_time" class="input" :class="{ 'is-danger': errors.start_time }">
+                <label class="label" for="session-display-start-time">Start Time <span class="req">*</span></label>
+                <input type="datetime-local" x-model="formData.start_time" class="input" :class="{ 'is-danger': errors.start_time }" id="session-display-start-time">
                 <p class="help has-text-danger" x-show="errors.start_time" x-text="errors.start_time"></p>
             </div>
 
             <!-- End Time -->
             <div class="field">
-                <label class="label">End Time <span class="req">*</span></label>
-                <input type="datetime-local" x-model="formData.end_time" class="input" :class="{ 'is-danger': errors.end_time }">
+                <label class="label" for="session-display-end-time">End Time <span class="req">*</span></label>
+                <input type="datetime-local" x-model="formData.end_time" class="input" :class="{ 'is-danger': errors.end_time }" id="session-display-end-time">
                 <p class="help has-text-danger" x-show="errors.end_time" x-text="errors.end_time"></p>
             </div>
         </div>
 
         <!-- Status -->
         <div class="field">
-            <label class="label">Status</label>
-            <select x-model="formData.status" class="select is-fullwidth">
+            <label class="label" for="session-display-status">Status</label>
+            <select x-model="formData.status" class="select is-fullwidth" id="session-display-status">
                 <option value="scheduled">Scheduled</option>
                 <option value="completed">Completed</option>
                 <option value="skipped">Skipped</option>
@@ -121,23 +121,23 @@
 
         <!-- Notes -->
         <div class="field">
-            <label class="label">Notes</label>
-            <textarea x-model="formData.notes" class="textarea" rows="3"></textarea>
+            <label class="label" for="session-display-notes">Notes</label>
+            <textarea x-model="formData.notes" class="textarea" rows="3" id="session-display-notes"></textarea>
         </div>
 
         <!-- RPE -->
         <div class="field">
-            <label class="label">RPE</label>
+            <label class="label" for="session-display-rpe">RPE</label>
             <div class="rpe-row">
-                <input type="range" x-model="formData.rpe" min="1" max="10">
+                <input type="range" x-model="formData.rpe" min="1" max="10" id="session-display-rpe">
                 <span class="rpe-value" x-text="formData.rpe || '-'"></span>
             </div>
         </div>
 
         <!-- Routine (read-only) -->
         <div class="field">
-            <label class="label">Routine</label>
-            <input type="text" :value="formData.routine_name" class="input" readonly>
+            <label class="label" for="session-display-routine">Routine</label>
+            <input type="text" :value="formData.routine_name" class="input" readonly id="session-display-routine">
         </div>
 
         <!-- Actions -->

@@ -2016,7 +2016,12 @@ textarea.block-input:focus {
     z-index: 1;
 }
 
+.modal-card:focus { outline: none; }
+
+.modal-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
 .modal-card-head {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
