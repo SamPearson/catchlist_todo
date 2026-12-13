@@ -53,7 +53,7 @@
                         <option value="12">December</option>
                     </select>
                     <div class="field">
-                        <input class="input input-year" type="number" x-model.number="month.year" min="2000" max="2100">
+                        <input class="input input-year" type="number" inputmode="numeric" pattern="[0-9]*" x-model.number="month.year" min="2000" max="2100">
                     </div>
                 </div>
             </div>
@@ -62,16 +62,16 @@
         {# Season #}
         <template x-if="reportType === 'season'">
             <div class="field">
-                <label class="label">Season</label>
+                <label class="label" for="report-selector-season">Season</label>
                 <div class="picker-row">
-                    <select class="select" style="width: 12rem;" x-model="season.season">
+                    <select class="select" style="width: 12rem;" x-model="season.season" id="report-selector-season">
                         <option value="winter">Winter</option>
                         <option value="spring">Spring</option>
                         <option value="summer">Summer</option>
                         <option value="fall">Fall</option>
                     </select>
                     <div class="field">
-                        <input class="input input-year" type="number" x-model.number="season.year" min="2000" max="2100">
+                        <input class="input input-year" type="number" inputmode="numeric" pattern="[0-9]*" x-model.number="season.year" min="2000" max="2100">
                     </div>
                 </div>
             </div>
@@ -80,10 +80,10 @@
         {# Year #}
         <template x-if="reportType === 'year'">
             <div class="field">
-                <label class="label">Year</label>
+                <label class="label" for="report-selector-year">Year</label>
                 <div class="picker-row">
                     <div class="field">
-                        <input class="input input-year" type="number" x-model.number="year.year" min="2000" max="2100">
+                        <input class="input input-year" type="number" inputmode="numeric" pattern="[0-9]*" x-model.number="year.year" min="2000" max="2100" id="report-selector-year">
                     </div>
                 </div>
             </div>

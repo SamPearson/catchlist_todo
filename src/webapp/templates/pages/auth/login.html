@@ -17,16 +17,20 @@
                         <div x-data="loginForm()">
                             <form @submit.prevent="handleSubmit">
                                 <div class="field">
-                                    <label class="label">Username</label>
+                                    <label class="label" for="login-username">Username</label>
                                     <div class="control has-icons-left">
                                         <input
                                             class="input"
                                             type="text"
+                                            autocomplete="username"
+                                            autocapitalize="none"
+                                            autocorrect="off"
+                                            spellcheck="false"
                                             placeholder="Enter your username"
                                             x-model="formData.username"
                                             :disabled="loading"
                                             data-testid="login-username-input"
-                                            required>
+                                            required id="login-username">
                                         <span class="icon is-small is-left">
                                             <i class="fas fa-user"></i>
                                         </span>
@@ -34,16 +38,17 @@
                                 </div>
 
                                 <div class="field">
-                                    <label class="label">Password</label>
+                                    <label class="label" for="login-password">Password</label>
                                     <div class="control has-icons-left">
                                         <input
                                             class="input"
                                             type="password"
+                                            autocomplete="current-password"
                                             placeholder="Enter your password"
                                             x-model="formData.password"
                                             :disabled="loading"
                                             data-testid="login-password-input"
-                                            required>
+                                            required id="login-password">
                                         <span class="icon is-small is-left">
                                             <i class="fas fa-lock"></i>
                                         </span>

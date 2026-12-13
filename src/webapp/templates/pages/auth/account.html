@@ -40,17 +40,18 @@
                             <div>
                                 <form @submit.prevent="saveProfile">
                                     <div class="field">
-                                        <label class="label">Display Name</label>
+                                        <label class="label" for="account-display-name">Display Name</label>
                                         <div class="control">
-                                            <input class="input" type="text" x-model="profileForm.name" placeholder="Your name" data-testid="account-name-input">
+                                            <input class="input" type="text" autocomplete="name" autocapitalize="words"
+                                           x-model="profileForm.name" placeholder="Your name" data-testid="account-name-input" id="account-display-name">
                                         </div>
                                     </div>
 
                                     <div class="field">
-                                        <label class="label">Timezone</label>
+                                        <label class="label" for="account-timezone">Timezone</label>
                                         <div class="control">
                                             <div class="select is-fullwidth">
-                                                <select x-model="profileForm.timezone" data-testid="account-timezone-select">
+                                                <select x-model="profileForm.timezone" data-testid="account-timezone-select" id="account-timezone">
                                                     <option value="UTC">UTC</option>
                                                     <option value="America/New_York">Eastern Time</option>
                                                     <option value="America/Chicago">Central Time</option>
@@ -98,9 +99,9 @@
 
                         <form @submit.prevent="changePassword">
                             <div class="field">
-                                <label class="label">Current Password</label>
+                                <label class="label" for="account-current-password">Current Password</label>
                                 <div class="control has-icons-left">
-                                    <input class="input" type="password" x-model="passwordForm.old_password" data-testid="account-old-password-input" required>
+                                    <input class="input" type="password" autocomplete="current-password" x-model="passwordForm.old_password" data-testid="account-old-password-input" required id="account-current-password">
                                     <span class="icon is-small is-left">
                                         <i class="fas fa-lock"></i>
                                     </span>
@@ -108,9 +109,9 @@
                             </div>
 
                             <div class="field">
-                                <label class="label">New Password</label>
+                                <label class="label" for="account-new-password">New Password</label>
                                 <div class="control has-icons-left">
-                                    <input class="input" type="password" x-model="passwordForm.new_password" data-testid="account-new-password-input" required>
+                                    <input class="input" type="password" autocomplete="new-password" minlength="8" x-model="passwordForm.new_password" data-testid="account-new-password-input" required id="account-new-password">
                                     <span class="icon is-small is-left">
                                         <i class="fas fa-lock"></i>
                                     </span>
@@ -166,17 +167,17 @@
 
                         <form @submit.prevent="importData">
                             <div class="field">
-                                <label class="label">Backup File</label>
+                                <label class="label" for="account-backup-file">Backup File</label>
                                 <div class="control">
-                                    <input class="input" type="file" @change="onBackupFileChange" accept=".json,application/json" data-testid="account-backup-file-input">
+                                    <input class="input" type="file" autocomplete="off" @change="onBackupFileChange" accept=".json,application/json" data-testid="account-backup-file-input" id="account-backup-file">
                                 </div>
                                 <p class="help">Select a JSON file previously exported from Catchlist.</p>
                             </div>
 
                             <div class="field">
-                                <label class="label">Password</label>
+                                <label class="label" for="account-password">Password</label>
                                 <div class="control has-icons-left">
-                                    <input class="input" type="password" x-model="importForm.password" data-testid="account-import-password-input" required>
+                                    <input class="input" type="password" autocomplete="current-password" x-model="importForm.password" data-testid="account-import-password-input" required id="account-password">
                                     <span class="icon is-small is-left">
                                         <i class="fas fa-lock"></i>
                                     </span>
@@ -185,9 +186,11 @@
                             </div>
 
                             <div class="field">
-                                <label class="label">Type RESTORE to confirm</label>
+                                <label class="label" for="account-type-restore-to-confirm">Type RESTORE to confirm</label>
                                 <div class="control">
-                                    <input class="input" type="text" x-model="confirmText" placeholder="RESTORE" data-testid="account-import-confirm-input">
+                                    <input class="input" type="text" autocomplete="off" autocapitalize="characters"
+                                           autocorrect="off" spellcheck="false"
+                                           x-model="confirmText" placeholder="RESTORE" data-testid="account-import-confirm-input" id="account-type-restore-to-confirm">
                                 </div>
                                 <p class="help has-text-danger">Restoring permanently replaces all of your current data.</p>
                             </div>
@@ -203,7 +206,7 @@
 
                             <div class="field">
                                 <div class="control">
-                                    <button class="button is-danger" type="submit" :disabled="confirmText !== 'RESTORE' || importing" :class="{ 'is-loading': importing }" data-testid="account-restore-button">
+                                    <button class="button is-danger" type="submit" :disabled="confirmText.trim().toUpperCase() !== 'RESTORE' || importing" :class="{ 'is-loading': importing }" data-testid="account-restore-button">
                                         <span class="icon"><i class="fas fa-upload"></i></span>
                                         <span>Restore Backup</span>
                                     </button>
@@ -235,9 +238,9 @@
 
                                 <form @submit.prevent="deleteAccount">
                                     <div class="field">
-                                        <label class="label">Password</label>
+                                        <label class="label" for="account-password-2">Password</label>
                                         <div class="control has-icons-left">
-                                            <input class="input" type="password" x-model="deleteForm.password" data-testid="account-delete-password-input" required>
+                                            <input class="input" type="password" autocomplete="current-password" x-model="deleteForm.password" data-testid="account-delete-password-input" required id="account-password-2">
                                             <span class="icon is-small is-left">
                                                 <i class="fas fa-lock"></i>
                                             </span>

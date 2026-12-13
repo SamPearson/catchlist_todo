@@ -1171,6 +1171,22 @@ input[type="radio"] {
 
 .chip.add-chip:hover { background: var(--gold); color: #fdf6e3; }
 
+/* Several .chip elements became real <button>s so they are reachable by
+   keyboard and announced as buttons; keep them from inheriting the UA
+   button font. */
+.chip button,
+.add-chip {
+    font: inherit;
+    color: inherit;
+}
+
+/* Same for the "Clear" filter tag in the project search strip, which was a
+   <span> with an inline cursor:pointer. */
+button.tag {
+    font-family: var(--font);
+    cursor: pointer;
+}
+
 .chip-add-form {
     display: flex;
     gap: 8px;

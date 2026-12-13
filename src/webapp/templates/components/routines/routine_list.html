@@ -230,7 +230,7 @@
                                                 </select>
                                             </div>
                                             <div x-show="rrule.pattern === 'monthly'">
-                                                <input class="input" type="number" min="1" max="31" x-model.number="rrule.monthDay" data-testid="routine-edit-monthday-input">
+                                                <input class="input" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="31" x-model.number="rrule.monthDay" data-testid="routine-edit-monthday-input">
                                             </div>
                                         </div>
                                         <div x-show="rrule.pattern === 'weekdays'" class="mt-2">
