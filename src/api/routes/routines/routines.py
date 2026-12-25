@@ -94,10 +94,10 @@ def update_routine(routine_id: int):
 
     # Check for disallowed fields
     disallowed_fields = {'id', 'user_id', 'created_at', 'updated_at', 'calendar_id', 'external_uid', 'external_source',
-                         'external_source_name', 'timezone'}
+                         'external_source_name'}
     if any(field in data for field in disallowed_fields):
         return jsonify({
-            'error': 'Cannot update read-only fields (id, user_id, created_at, updated_at, calendar_id, external_*, timezone). '
+            'error': 'Cannot update read-only fields (id, user_id, created_at, updated_at, calendar_id, external_*). '
                      'Use DELETE /api/routines/{id}/sessions/{future|past} to manage sessions.'
         }), 400
 

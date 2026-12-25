@@ -107,6 +107,12 @@ class CalendarService:
                     "external_source": 'caldav'
                 })
                 created_count += 1
+            else:
+                # Fix timezone on existing routines that may have been created with wrong timezone
+                if existing.timezone != user_timezone:
+                    existing.timezone = user_timezone
+                    self.session.commit()
+                    logging.info(f"Updated timezone for routine '{event.summary}' from {existing.timezone} to {user_timezone}")
 
         return {"calendar_id": local_cal.id, "created_routines": created_count}
 
