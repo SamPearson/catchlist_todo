@@ -241,7 +241,7 @@ class RoutineService:
         self.repo.get(user_id, routine_id)
 
         # Standardize allowed update fields
-        updatable = ['title', 'description', 'rrule', 'active', 'start_time', 'end_time']
+        updatable = ['title', 'description', 'rrule', 'active', 'start_time', 'end_time', 'timezone']
         update_data = {k: v for k, v in data.items() if k in updatable}
 
         if data.get('rrule'):
